@@ -12,7 +12,7 @@
    IDEA: a gallery wall on a dotted studio canvas; every project is a framed painting.
    PICTURE: impressionist "water lilies" painted live in code; the name reacts to your cursor.
    COLOUR and TYPE: canvas white, pond green ink, lily pink accent, Monet sky/lavender/sun dabs; Fraunces + DM Sans + Caveat notes.
-   LAYOUT: centred hero name over a panoramic painting, journey as a scrolling gallery wall, work as framed paintings, studio, contact. */
+   LAYOUT: centred hero name over a panoramic painting, journey as a scrolling gallery wall, work as framed paintings, contact. */
 :root{color-scheme:light dark;--bg:light-dark(#f8f7f2,#0f1b1a);--ink:light-dark(#1c2f2c,#ecefe6);--mute:light-dark(#5b6b66,#a3b3ad);--card:light-dark(#fff,#162628);--line:light-dark(#e3e1d7,#2a4240);--dot:light-dark(#d6d3c7,#24393a);--pond:light-dark(#2f5d50,#8cc3a8);--lily:#e3799a;--sky:#9cc4dc;--lav:#a99ad6;--sun:#f0c36a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -62,7 +62,7 @@ nav{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:cen
 <div class="wash" aria-hidden="true"><i style="width:40vw;height:40vw;left:-5%;top:5%;background:var(--sky)"></i><i style="width:35vw;height:35vw;right:0;top:30%;background:var(--lily)"></i><i style="width:45vw;height:45vw;left:25%;bottom:-10%;background:#8fbf8a"></i><i style="width:25vw;height:25vw;right:20%;top:-5%;background:var(--lav)"></i></div>
 <nav>
   <a class="logo" href="#top">juviel<b>.</b></a>
-  <div class="links"><a href="#about">About</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#credentials">Credentials</a><a href="#studio">Studio</a></div>
+  <div class="links"><a href="#about">About</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#credentials">Credentials</a><a href="#contact">Contact</a></div>
   <button class="mode" id="mode" role="switch" aria-checked="false" aria-label="Switch between professional and creative side"><span class="p">Professional</span><span class="c">Creative</span></button>
 </nav>
 
@@ -313,23 +313,6 @@ nav{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:cen
 </div></section>
 
 <style>
-.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:22px;margin-top:28px}
-.art{transition:transform .5s;cursor:zoom-in;border:0;background:none;padding:0;text-align:left}
-.art .fig{aspect-ratio:4/5}
-.art:nth-child(3n+2) .fig{aspect-ratio:1}
-[data-mode=creative] .art:nth-child(odd){transform:rotate(-2deg)}[data-mode=creative] .art:nth-child(even){transform:rotate(2deg)}
-.art:hover{transform:translateY(-6px) rotate(0)!important}
-.view{position:fixed;inset:0;z-index:50;display:none;place-items:center;background:rgba(10,20,18,.8);padding:20px}
-.view.on{display:grid}.view .frame{width:min(90vw,620px)}.view .fig{aspect-ratio:4/3}
-.view button{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#1c2f2c;font-size:20px;cursor:pointer}
-</style>
-<section class="band" id="studio"><div class="wrap">
-  <div class="head"><h2>From the studio</h2><p class="hand">little impressions, painted in code</p></div>
-  <div class="gal" id="gal"></div>
-</div></section>
-<div class="view" id="view" role="dialog" aria-label="Painting"><button id="close" aria-label="Close">×</button><div class="frame"><div class="fig"><canvas id="big"></canvas></div><div class="cap" id="bigcap"></div></div></div>
-
-<style>
 .contact{text-align:center;padding-bottom:80px}
 .contact h2{font-size:clamp(40px,7vw,72px);margin:8px 0 18px}
 .contact h2 em{color:var(--lily)}
@@ -452,17 +435,6 @@ const XP=[
  {co:"AWS Learning Club Heron, UMak",r:"Co-lead",w:"",d:"Helping run a student cloud community at the University of Makati.",c:"#e8873a",l:"A"}
 ];
 document.getElementById('xp').innerHTML=XP.map(x=>`<li><div class="logo-c" style="background:${x.c}">${esc(x.l)}</div><div><h3>${esc(x.r)}</h3><div class="co">${esc(x.co)}</div><p>${esc(x.d)}</p></div><div class="when${x.add?' add':''}">${esc(x.w)}</div></li>`).join('');
-
-/* studio */
-const AR=[["Pond study","lilies",1],["Pink hour","dusk",0],["Garden path","garden",0],["Sea breeze","sea",0],["Poppy field","poppy",0],["Lavender haze","haze",0]];
-const gal=document.getElementById('gal');
-gal.innerHTML=AR.map((a,i)=>`<button class="art" data-a="${i}" aria-label="Open ${esc(a[0])}"><div class="frame"><div class="fig"><canvas></canvas></div><div class="cap"><span>${esc(a[0])}</span><span>after Monet</span></div></div></button>`).join('');
-gal.querySelectorAll('.art').forEach(b=>{const a=AR[+b.dataset.a];watch(b.querySelector('canvas'),a[1],500+(+b.dataset.a)*7,a[2])});
-const view=document.getElementById('view'),big=document.getElementById('big');
-gal.addEventListener('click',e=>{const b=e.target.closest('.art');if(!b)return;const a=AR[+b.dataset.a];view.classList.add('on');document.getElementById('bigcap').textContent=a[0];watch(big,a[1],500+(+b.dataset.a)*7,a[2]);document.getElementById('close').focus()});
-const shut=()=>view.classList.remove('on');
-document.getElementById('close').onclick=shut;view.addEventListener('click',e=>{if(e.target===view)shut()});
-addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
 
 /* mode toggle */
 const mb=document.getElementById('mode');
