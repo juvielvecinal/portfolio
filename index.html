@@ -62,7 +62,7 @@ nav{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:cen
 <div class="wash" aria-hidden="true"><i style="width:40vw;height:40vw;left:-5%;top:5%;background:var(--sky)"></i><i style="width:35vw;height:35vw;right:0;top:30%;background:var(--lily)"></i><i style="width:45vw;height:45vw;left:25%;bottom:-10%;background:#8fbf8a"></i><i style="width:25vw;height:25vw;right:20%;top:-5%;background:var(--lav)"></i></div>
 <nav>
   <a class="logo" href="#top">juviel<b>.</b></a>
-  <div class="links"><a href="#about">About</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#credentials">Credentials</a><a href="#contact">Contact</a></div>
+  <div class="links"><a href="#about">About</a><a href="#work">Work</a><a href="#design">Design</a><a href="#experience">Experience</a><a href="#credentials">Credentials</a><a href="#contact">Contact</a></div>
   <button class="mode" id="mode" role="switch" aria-checked="false" aria-label="Switch between professional and creative side"><span class="p">Professional</span><span class="c">Creative</span></button>
 </nav>
 
@@ -244,6 +244,30 @@ a.pc{display:block;color:inherit;text-decoration:none}a.pc:hover{border-color:va
   <div class="filt" id="filt" role="group" aria-label="Filter projects"></div>
   <div class="pg" id="pg"></div>
 </div></section>
+
+<style>
+.dchips{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 20px}
+.dchips button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:14.5px}
+.dchips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dgal{columns:4 230px;column-gap:16px}
+.dw{break-inside:avoid;margin:0 0 16px;display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;text-align:left;color:inherit;transition:transform .35s}
+.dw img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 12px 24px -16px rgba(0,0,0,.45);background:var(--card)}
+.dw span{display:block;font-size:13px;color:var(--mute);padding:7px 2px 0}.dw b{color:var(--ink);font-weight:500}
+.dw:hover{transform:translateY(-4px)}
+[data-mode=creative] .dw:nth-child(3n+1){rotate:-1.5deg}[data-mode=creative] .dw:nth-child(3n+2){rotate:1.2deg}
+.lb{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px;background:rgba(10,18,16,.88);padding:56px 64px 24px}
+.lb.on{display:flex}.lb img{max-width:100%;max-height:calc(100vh - 140px);border-radius:8px;object-fit:contain}
+.lb p{margin:0;color:#eef0e8;font-size:15px;text-align:center}
+.lb button{position:absolute;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:#1c2f2c;font-size:20px;cursor:pointer}
+.lb .x{top:14px;right:14px}.lb .pv{left:12px;top:50%}.lb .nx{right:12px;top:50%}
+@media(max-width:600px){.lb{padding:60px 10px 70px}.lb .pv,.lb .nx{top:auto;bottom:14px}}
+</style>
+<section class="band" id="design"><div class="wrap">
+  <div class="head"><h2>Design work</h2><p>Pubmats, branding and app screens I made for clubs, apps and communities.</p></div>
+  <div class="dchips" id="dchips" role="group" aria-label="Filter designs"></div>
+  <div class="dgal" id="dgal"></div>
+</div></section>
+<div class="lb" id="lb" role="dialog" aria-label="Design preview"><button class="x" id="lbx" aria-label="Close">×</button><button class="pv" id="lbp" aria-label="Previous">←</button><img id="lbi" alt=""><p id="lbc"></p><button class="nx" id="lbn" aria-label="Next">→</button></div>
 
 <style>
 .xp{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--line)}
@@ -513,6 +537,29 @@ if(matchMedia('(pointer:fine)').matches&&!still){
   const up=e=>{if(e.pointerId!==held)return;held=null;lan.classList.remove('held');go()};
   card.addEventListener('pointerup',up);card.addEventListener('pointercancel',up);
   card.addEventListener('pointerenter',()=>{if(held===null&&!still){vel+=.035;go()}});
+}
+/* design gallery */
+{
+const DG=[
+ ["upat-app-screens","UPAT campus navigation app","UI/UX"],
+ ["tarotail-banner","Tarotail app banner","Tarotail"],["tarotail-readings","Tarotail reading screen","Tarotail"],["tarotail-coming-soon","Tarotail teaser","Tarotail"],
+ ["td-could-it-be-you","Could it be you? teaser","Tutorials Dojo"],["td-scrabble-teaser","Scrabble teaser","Tutorials Dojo"],["td-website-live","Website launch","Tutorials Dojo"],["td-100-members","100 members milestone","Tutorials Dojo"],
+ ["pomato-meet","Meet Pomato","Pomato"],["pomato-wanted","Wanted: the procrastinator","Pomato"],["pomato-how-it-works","How Pomato works","Pomato"],
+ ["awslc-heron-logo","Heron logo","AWS Learning Club"],["awslc-co-lead","Co-lead reveal","AWS Learning Club"],["awslc-intro-aws-cloud-ai","Intro to AWS & Cloud AI","AWS Learning Club"],["awslc-50-signups","50 sign ups","AWS Learning Club"],["awslc-non-herons","Open to non-Herons","AWS Learning Club"],["awslc-birthday","Birthday greeting","AWS Learning Club"],
+ ["inki-one-step","One step at a time","Inki"],["inki-toss","Coin toss sketch","Inki"],["inki-truth","The truth","Inki"]
+];
+const DC=["All",...new Set(DG.map(d=>d[2]))];let dcur="All",shown=[],li=0;
+const dch=document.getElementById('dchips'),dg=document.getElementById('dgal'),lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbc=document.getElementById('lbc');
+const drawC=()=>{dch.innerHTML=DC.map(c=>`<button type="button" data-c="${esc(c)}" aria-pressed="${c===dcur}">${esc(c)}</button>`).join('')};
+const drawG=()=>{shown=DG.filter(d=>dcur==="All"||d[2]===dcur);dg.innerHTML=shown.map((d,i)=>`<button class="dw" data-i="${i}"><img src="design/${d[0]}.jpg" alt="${esc(d[1])}" loading="lazy"><span><b>${esc(d[1])}</b> · ${esc(d[2])}</span></button>`).join('')};
+const open=i=>{li=(i+shown.length)%shown.length;const d=shown[li];lbi.src=`design/${d[0]}.jpg`;lbi.alt=d[1];lbc.textContent=`${d[1]} · ${d[2]}`;lb.classList.add('on');document.getElementById('lbx').focus()};
+const shutL=()=>lb.classList.remove('on');
+dch.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;dcur=b.dataset.c;drawC();drawG()});
+dg.addEventListener('click',e=>{const b=e.target.closest('.dw');if(b)open(+b.dataset.i)});
+document.getElementById('lbx').onclick=shutL;document.getElementById('lbp').onclick=()=>open(li-1);document.getElementById('lbn').onclick=()=>open(li+1);
+lb.addEventListener('click',e=>{if(e.target===lb)shutL()});
+addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')shutL();if(e.key==='ArrowLeft')open(li-1);if(e.key==='ArrowRight')open(li+1)});
+drawC();drawG();
 }
 }
 </script>
