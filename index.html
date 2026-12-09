@@ -405,7 +405,7 @@ const MS=[
  {y:"Freelance",t:"Fundr Studio",d:"Marketing and content for apps like Inki, plus basic QA.",p:"dusk",img:"fundr-team-card.jpg",alt:"Juviel's team card on the Fundr Studio website",link:"https://www.fundrstudio.com/team/",linkLabel:"Meet the Fundr team ↗"},
  {y:"Certified",t:"Azure and Alibaba Cloud",d:"AZ-900 and Alibaba Cloud Certified Associate.",p:"sea",img:"alibaba-cert.jpg",alt:"Alibaba Cloud Certified Associate certificate, Business User",hover:"az900-cert.jpg",hoverAlt:"Microsoft Certified: Azure Fundamentals certificate",peek:"hover for AZ-900"},
  {y:"2026",t:"FIL-NODE capstone",d:"Secure endpoint telemetry for Filoil, defended in November.",p:"garden",img:"filnode-filoil-visit.jpg",alt:"Juviel taking a selfie with her capstone team"},
- {y:"Next",t:"SC-900 and cloud support",d:"Security fundamentals next, then a cloud support role.",p:"haze"}
+ {y:"Next",t:"SC-900 and cloud support",d:"Security fundamentals next, then a cloud support role.",p:"haze",img:"currently-studying.svg",alt:"Illustration of a desk with SC-900 open on a laptop, books and coffee"}
 ];
 const wall=document.getElementById('wall');
 wall.innerHTML=MS.map((m,i)=>`<${m.link?`a href="${esc(m.link)}" target="_blank" rel="noopener"`:"article"} class="ms"${m.hover?' tabindex="0"':''}><span class="pin"></span><div class="frame${m.todo?' todo':''}"><div class="fig">${m.img?`<img src="${esc(m.img)}" alt="${esc(m.alt||m.t)}" style="width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block">`:`<canvas data-i="${i}"></canvas>`}${m.hover?`<img class="flip" src="${esc(m.hover)}" alt="${esc(m.hoverAlt||"Certificate")}"><span class="peek">${esc(m.peek||"hover for certificate")}</span>`:""}${m.link?`<span class="golink">${esc(m.linkLabel||"Open ↗")}</span>`:""}</div><div class="yr">${esc(m.y)}</div><h3>${esc(m.t)}</h3><p>${esc(m.d)}</p></div></${m.link?"a":"article"}>`).join('');
@@ -418,14 +418,13 @@ wall.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='
 /* work */
 const PR=[
  {t:"FIL-NODE",c:"Security",d:"Endpoint agent that sends secure telemetry to FIL-TRACK. I built the agent-to-server transmission.",tags:[".NET","Telemetry","Capstone"],p:"lilies",img:"filnode.jpg"},
- {t:"Network recommendation",c:"Infra",d:"SD-WAN with ADVPN for Filoil's branches, simulated in a GNS3 lab I helped build.",tags:["SD-WAN","GNS3","Networking"],p:"sea"},
  {t:"FilTrack microservices",c:"Web",d:"Account creation and asset reports split into services. I presented the architecture and the login and security demo.",tags:["Microservices","WST","Team"],p:"haze"},
  {t:"SanJoy Accommodation",c:"Web",d:"Interactive, lightweight site for staycation units in Angeles City and Clark, for a real client.",tags:["Client","Cloudflare","Team"],p:"dusk"},
  {t:"PawFeed 2.0",c:"Product",d:"Coin-operated food and water dispenser for community cats. Pick food, water or both, then pay.",tags:["Hardware","Startup","Team"],p:"poppy",img:"pawfeed.jpg"},
  {t:"TD Community branding",c:"Design",d:"Branding, pubmats and promo reels for the Tutorials Dojo community and the Dojo Exam app.",tags:["Branding","Reels","Pubmats"],p:"garden"},
  {t:"Fundr social content",c:"Design",d:"Social media content for Fundr Studio's apps, including Inki.",tags:["Content","Social","Marketing"],p:"dusk"}
 ];
-const CATS=["All","Security","Infra","Web","Product","Design"];
+const CATS=["All","Security","Infra","Web","Product","Design"].filter(c=>c==="All"||PR.some(p=>p.c===c));
 let cur="All";
 const filt=document.getElementById('filt'),pg=document.getElementById('pg');
 const renderF=()=>{filt.innerHTML=CATS.map(c=>{const n=c==="All"?PR.length:PR.filter(p=>p.c===c).length;return `<button type="button" aria-pressed="${c===cur}" data-c="${c}">${c}<span>${n}</span></button>`}).join('')};
