@@ -390,7 +390,7 @@ L.forEach((s,i)=>s.addEventListener('click',()=>{
 
 /* journey */
 const MS=[
- {y:"Senior high",t:"STEM at STI College Balayan",d:"Finished senior high school in the STEM strand with a GWA of 97, then took the leap to BSIT.",p:"garden"},
+ {y:"Senior high",t:"STEM at STI College Balayan",d:"Finished senior high school in the STEM strand with a GWA of 97, then took the leap to BSIT.",p:"garden",img:"shs-graduation.jpg",alt:"Juviel at her STI senior high graduation"},
  {y:"College",t:"Balayan to Makati",d:"Left a big family in Batangas to take up BSIT at University of Makati. Dean's Lister every semester (GWA 1.21) and a CHED scholar.",p:"sea"},
  {y:"College",t:"Class president",d:"Leading the block, one group chat at a time.",p:"dusk"},
  {y:"Certified",t:"TESDA NC II",d:"Computer Systems Servicing, the hands-on foundation.",p:"haze"},
@@ -402,7 +402,7 @@ const MS=[
  {y:"Next",t:"SC-900 and cloud support",d:"Security fundamentals next, then a cloud support role.",p:"haze"}
 ];
 const wall=document.getElementById('wall');
-wall.innerHTML=MS.map((m,i)=>`<article class="ms"><span class="pin"></span><div class="frame${m.todo?' todo':''}"><div class="fig"><canvas data-i="${i}"></canvas></div><div class="yr">${esc(m.y)}</div><h3>${esc(m.t)}</h3><p>${esc(m.d)}</p></div></article>`).join('');
+wall.innerHTML=MS.map((m,i)=>`<article class="ms"><span class="pin"></span><div class="frame${m.todo?' todo':''}"><div class="fig">${m.img?`<img src="${esc(m.img)}" alt="${esc(m.alt||m.t)}" style="width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block">`:`<canvas data-i="${i}"></canvas>`}</div><div class="yr">${esc(m.y)}</div><h3>${esc(m.t)}</h3><p>${esc(m.d)}</p></div></article>`).join('');
 wall.querySelectorAll('canvas').forEach(cv=>{const i=+cv.dataset.i;watch(cv,MS[i].p,101+i*37,MS[i].p==='lilies')});
 const step=dir=>wall.scrollBy({left:dir*wall.querySelector('.ms').offsetWidth*1.1,behavior:still?'auto':'smooth'});
 document.getElementById('prev').onclick=()=>step(-1);document.getElementById('next').onclick=()=>step(1);
