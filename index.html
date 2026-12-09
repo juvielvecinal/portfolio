@@ -265,6 +265,11 @@ nav{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:cen
 .cr .seal{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 13px "DM Sans";margin-bottom:14px;box-shadow:inset 0 0 0 4px rgba(255,255,255,.35)}
 .cr h3{font-size:17px;line-height:1.2}.cr p{margin:6px 0 0;font-size:13.5px;color:var(--mute)}
 .cr.next{border-style:dashed}
+a.cr{display:block;color:inherit;text-decoration:none;transition:transform .3s,border-color .3s,box-shadow .3s}
+a.cr:hover,a.cr:focus-visible{border-color:var(--lily);box-shadow:0 14px 26px -16px rgba(0,0,0,.35);transform:translateY(-4px)}
+.cr .go{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;color:var(--lily);opacity:0;transition:opacity .3s}
+a.cr:hover .go,a.cr:focus-visible .go{opacity:1}
+@media(hover:none){.cr .go{opacity:1}}
 [data-mode=creative] .cr:nth-child(odd){transform:rotate(-1.5deg)}[data-mode=creative] .cr:nth-child(even){transform:rotate(1.2deg)}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px;margin-top:40px}
 .two h3{font-size:20px;margin-bottom:12px}
@@ -278,16 +283,16 @@ nav{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:cen
 <section class="band" id="credentials"><div class="wrap">
   <div class="head"><h2>Credentials</h2><p>Certifications, leadership and the tools I reach for.</p></div>
   <div class="cg">
-    <div class="cr"><div class="seal" style="background:#3e8fd0">MS</div><h3>Azure Fundamentals (AZ-900)</h3><p>Microsoft · 10/2026</p></div>
-    <div class="cr"><div class="seal" style="background:#e8873a">AC</div><h3>Alibaba Cloud Certified Associate, Business User</h3><p>Alibaba Cloud</p></div>
-    <div class="cr"><div class="seal" style="background:#2f5d50">NC</div><h3>NC II Computer Systems Servicing</h3><p>TESDA</p></div>
-    <div class="cr"><div class="seal" style="background:#d9873a">AW</div><h3>Introduction to Generative AI</h3><p>AWS Educate · 05/2026</p></div>
-    <div class="cr"><div class="seal" style="background:#1ba0d7">CI</div><h3>Cyber Threat Management</h3><p>Cisco Networking Academy · 04/2026</p></div>
-    <div class="cr"><div class="seal" style="background:#1ba0d7">CI</div><h3>Networking Basics</h3><p>Cisco Networking Academy · 03/2026</p></div>
-    <div class="cr"><div class="seal" style="background:#1ba0d7">CI</div><h3>Introduction to Cybersecurity</h3><p>Cisco Networking Academy · 02/2026</p></div>
-    <div class="cr"><div class="seal" style="background:#1ba0d7">CI</div><h3>Computer Hardware Basics</h3><p>Cisco Networking Academy · 01/2025</p></div>
-    <div class="cr"><div class="seal" style="background:#5b7fa8">PY</div><h3>Fundamentals of Python Programming</h3><p>Data Analytics Philippines</p></div>
-    <div class="cr"><div class="seal" style="background:#6b6fa8">IS</div><h3>ISC2 Candidate</h3><p>ISC2 · valid until 03/2027</p></div>
+    <a class="cr" href="https://www.linkedin.com/in/juviel-vecinal/details/certifications/" target="_blank" rel="noopener"><div class="seal" style="background:#3e8fd0">MS</div><h3>Azure Fundamentals (AZ-900)</h3><p>Microsoft · 10/2026</p><span class="go">View on LinkedIn ↗</span></a>
+    <a class="cr" href="https://www.linkedin.com/in/juviel-vecinal/details/certifications/" target="_blank" rel="noopener"><div class="seal" style="background:#e8873a">AC</div><h3>Alibaba Cloud Certified Associate, Business User</h3><p>Alibaba Cloud</p><span class="go">View on LinkedIn ↗</span></a>
+    <a class="cr" href="https://www.linkedin.com/in/juviel-vecinal/details/certifications/" target="_blank" rel="noopener"><div class="seal" style="background:#2f5d50">NC</div><h3>NC II Computer Systems Servicing</h3><p>TESDA</p><span class="go">View on LinkedIn ↗</span></a>
+    <a class="cr" href="https://www.linkedin.com/in/juviel-vecinal/details/certifications/" target="_blank" rel="noopener"><div class="seal" style="background:#d9873a">AW</div><h3>Introduction to Generative AI</h3><p>AWS Educate · 05/2026</p><span class="go">View on LinkedIn ↗</span></a>
+    <a class="cr" href="https://www.linkedin.com/in/juviel-vecinal/details/certifications/" target="_blank" rel="noopener"><div class="seal" style="background:#1ba0d7">CI</div><h3>Cyber Threat Management</h3><p>Cisco Networking Academy · 04/2026</p><span class="go">View on LinkedIn ↗</span></a>
+    <a class="cr" href="https://www.linkedin.com/in/juviel-vecinal/details/certifications/" target="_blank" rel="noopener"><div class="seal" style="background:#1ba0d7">CI</div><h3>Networking Basics</h3><p>Cisco Networking Academy · 03/2026</p><span class="go">View on LinkedIn ↗</span></a>
+    <a class="cr" href="https://www.linkedin.com/in/juviel-vecinal/details/certifications/" target="_blank" rel="noopener"><div class="seal" style="background:#1ba0d7">CI</div><h3>Introduction to Cybersecurity</h3><p>Cisco Networking Academy · 02/2026</p><span class="go">View on LinkedIn ↗</span></a>
+    <a class="cr" href="https://www.linkedin.com/in/juviel-vecinal/details/certifications/" target="_blank" rel="noopener"><div class="seal" style="background:#1ba0d7">CI</div><h3>Computer Hardware Basics</h3><p>Cisco Networking Academy · 01/2025</p><span class="go">View on LinkedIn ↗</span></a>
+    <a class="cr" href="https://www.linkedin.com/in/juviel-vecinal/details/certifications/" target="_blank" rel="noopener"><div class="seal" style="background:#5b7fa8">PY</div><h3>Fundamentals of Python Programming</h3><p>Data Analytics Philippines</p><span class="go">View on LinkedIn ↗</span></a>
+    <a class="cr" href="https://www.linkedin.com/in/juviel-vecinal/details/certifications/" target="_blank" rel="noopener"><div class="seal" style="background:#6b6fa8">IS</div><h3>ISC2 Candidate</h3><p>ISC2 · valid until 03/2027</p><span class="go">View on LinkedIn ↗</span></a>
     <div class="cr next"><div class="seal" style="background:var(--lav)">SC</div><h3>Security, Compliance &amp; Identity (SC-900)</h3><p>Microsoft · up next</p></div>
   </div>
   <div class="two">
