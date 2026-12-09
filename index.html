@@ -62,7 +62,7 @@ nav{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:cen
 <div class="wash" aria-hidden="true"><i style="width:40vw;height:40vw;left:-5%;top:5%;background:var(--sky)"></i><i style="width:35vw;height:35vw;right:0;top:30%;background:var(--lily)"></i><i style="width:45vw;height:45vw;left:25%;bottom:-10%;background:#8fbf8a"></i><i style="width:25vw;height:25vw;right:20%;top:-5%;background:var(--lav)"></i></div>
 <nav>
   <a class="logo" href="#top">juviel<b>.</b></a>
-  <div class="links"><a href="#about">About</a><a href="#work">Work</a><a href="#design">Design</a><a href="#experience">Experience</a><a href="#credentials">Credentials</a><a href="#contact">Contact</a></div>
+  <div class="links"><a href="#about">About</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#design">Design</a><a href="#credentials">Credentials</a><a href="#contact">Contact</a></div>
   <button class="mode" id="mode" role="switch" aria-checked="false" aria-label="Switch between professional and creative side"><span class="p">Professional</span><span class="c">Creative</span></button>
 </nav>
 
@@ -246,6 +246,21 @@ a.pc{display:block;color:inherit;text-decoration:none}a.pc:hover{border-color:va
 </div></section>
 
 <style>
+.xp{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--line)}
+.xp li{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:6px 18px;align-items:start;padding:22px 0;border-bottom:1px solid var(--line)}
+.logo-c{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;font:italic 700 24px Fraunces,serif;color:#fff}
+.xp h3{font-size:21px}.xp .co{color:var(--pond);font-weight:500;margin-top:2px}
+.xp p{margin:8px 0 0;color:var(--mute);max-width:62ch}
+.when{font-size:14px;color:var(--mute);white-space:nowrap;padding-top:4px}
+.when.add{color:var(--lily)}
+@media(max-width:600px){.xp li{grid-template-columns:44px minmax(0,1fr)}.logo-c{width:44px;height:44px;font-size:19px;border-radius:11px}.when{grid-column:2;padding:0}}
+</style>
+<section class="band" id="experience"><div class="wrap">
+  <div class="head"><h2>Experience</h2></div>
+  <ol class="xp" id="xp"></ol>
+</div></section>
+
+<style>
 .vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:20px}
 .vc{position:relative;aspect-ratio:9/16;border:0;border-radius:14px;padding:14px;cursor:pointer;text-align:left;color:#fff;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;box-shadow:0 14px 26px -16px rgba(0,0,0,.5);transition:transform .35s}
 .vc:hover{transform:translateY(-5px) rotate(-1deg)}
@@ -286,20 +301,6 @@ a.pc{display:block;color:inherit;text-decoration:none}a.pc:hover{border-color:va
 <div class="vlb" id="vlb" role="dialog" aria-label="Video"><button class="x" id="vlx" aria-label="Close">×</button><div class="vbox" id="vbox"></div><a id="vlink" target="_blank" rel="noopener">Open on Facebook ↗</a></div>
 <div class="lb" id="lb" role="dialog" aria-label="Design preview"><button class="x" id="lbx" aria-label="Close">×</button><button class="pv" id="lbp" aria-label="Previous">←</button><img id="lbi" alt=""><p id="lbc"></p><button class="nx" id="lbn" aria-label="Next">→</button></div>
 
-<style>
-.xp{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--line)}
-.xp li{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:6px 18px;align-items:start;padding:22px 0;border-bottom:1px solid var(--line)}
-.logo-c{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;font:italic 700 24px Fraunces,serif;color:#fff}
-.xp h3{font-size:21px}.xp .co{color:var(--pond);font-weight:500;margin-top:2px}
-.xp p{margin:8px 0 0;color:var(--mute);max-width:62ch}
-.when{font-size:14px;color:var(--mute);white-space:nowrap;padding-top:4px}
-.when.add{color:var(--lily)}
-@media(max-width:600px){.xp li{grid-template-columns:44px minmax(0,1fr)}.logo-c{width:44px;height:44px;font-size:19px;border-radius:11px}.when{grid-column:2;padding:0}}
-</style>
-<section class="band" id="experience"><div class="wrap">
-  <div class="head"><h2>Experience</h2></div>
-  <ol class="xp" id="xp"></ol>
-</div></section>
 
 <style>
 .cg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
@@ -354,7 +355,7 @@ a.cr:hover .go,a.cr:focus-visible .go{opacity:1}
   </div>
   <div class="two">
     <div><h3>Leadership</h3><ul class="lst"><li>Co-lead, AWS Learning Club Heron<span>UMak</span></li><li>Class president<span>BSIT</span></li><li>Marketing handler, TD Community<span>Tutorials Dojo</span></li></ul></div>
-    <div><h3>Toolbox</h3><ul class="lst"><li>Cloud<span>Azure · AWS · Alibaba Cloud · Cloudflare</span></li><li>Security and networks<span>CIS baselines · threat management · SD-WAN · GNS3</span></li><li>Hardware and systems<span>PC assembly · cabling and crimping · troubleshooting · Windows · macOS</span></li><li>Code<span>C# / .NET · Python · SQL · HTML · CSS · JavaScript</span></li><li>Dev tools<span>GitHub · VS Code</span></li><li>AI<span>Generative AI basics</span></li><li>Design and video<span>Canva · Figma · CapCut · UI/UX</span></li><li>Content<span>branding · copywriting · social media · reels</span></li><li>Productivity<span>Notion · Microsoft 365 (Word, Excel, PowerPoint)</span></li><li>People<span>leadership · presenting · community management</span></li></ul></div>
+    <div><h3>Toolbox</h3><ul class="lst"><li>Cloud<span>Azure · AWS · Alibaba Cloud · Cloudflare</span></li><li>Security and networks<span>CIS baselines · threat management · SD-WAN · GNS3</span></li><li>Hardware and systems<span>PC assembly · cabling and crimping · troubleshooting · Windows · macOS</span></li><li>Code<span>C# / .NET · Python · SQL · HTML · CSS · JavaScript</span></li><li>Dev tools<span>GitHub · VS Code · Power Apps · Power Automate</span></li><li>AI<span>Generative AI basics</span></li><li>Design and video<span>Canva · Figma · CapCut · UI/UX</span></li><li>Content<span>branding · copywriting · social media · reels</span></li><li>Productivity<span>Notion · Microsoft 365 (Word, Excel, PowerPoint)</span></li><li>People<span>leadership · presenting · community management</span></li></ul></div>
   </div>
 </div></section>
 
@@ -475,13 +476,14 @@ wall.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='
 /* work */
 const PR=[
  {t:"FIL-NODE",c:"Security",d:"Endpoint agent that sends secure telemetry to FIL-TRACK. I built the agent-to-server transmission.",tags:[".NET","Telemetry","Capstone"],p:"lilies",img:"filnode.jpg"},
+ {t:"Filoil IT ticketing system",c:"Automation",d:"Helpdesk app where Filoil employees file support, SAP and IT requests. I designed the screens and built it with Power Apps and Power Automate.",tags:["Power Apps","Power Automate","Internship"],p:"sea",img:"filoil-ticketing.jpg"},
  {t:"FilTrack Inventory System",c:"Web",d:"Inventory system for tracking company assets, with account creation and asset report generation. I presented the architecture and the login and security demo.",tags:["Inventory","Web systems","Team"],p:"haze",img:"filoil-visit.jpg"},
  {t:"SanJoy Accommodation",c:"Web",d:"Interactive, lightweight site for staycation units in Angeles City and Clark, for a real client.",tags:["Client","Cloudflare","Team"],p:"dusk",img:"sanjoy.jpg",link:"https://sanjoy-website.tdph.workers.dev"},
  {t:"PawFeed 2.0",c:"Product",d:"Coin-operated food and water dispenser for community cats. Pick food, water or both, then pay.",tags:["Hardware","Startup","Team"],p:"poppy",img:"pawfeed.jpg"},
  {t:"TD Community branding",c:"Design",d:"Branding, pubmats and promo reels for the Tutorials Dojo community and the Dojo Exam app.",tags:["Branding","Reels","Pubmats"],p:"garden",img:"td-community.jpg",link:"https://community.tutorialsdojo.ai/community",linkLabel:"Visit TD Community ↗"},
  {t:"Fundr social content",c:"Design",d:"Social media content for Fundr Studio's apps, including Inki.",tags:["Content","Social","Marketing"],p:"dusk",img:"fundr-logo.jpg",link:"https://www.facebook.com/fundrstudio",linkLabel:"Visit on Facebook ↗"}
 ];
-const CATS=["All","Security","Infra","Web","Product","Design"].filter(c=>c==="All"||PR.some(p=>p.c===c));
+const CATS=["All","Security","Automation","Infra","Web","Product","Design"].filter(c=>c==="All"||PR.some(p=>p.c===c));
 let cur="All";
 const filt=document.getElementById('filt'),pg=document.getElementById('pg');
 const renderF=()=>{filt.innerHTML=CATS.map(c=>{const n=c==="All"?PR.length:PR.filter(p=>p.c===c).length;return `<button type="button" aria-pressed="${c===cur}" data-c="${c}">${c}<span>${n}</span></button>`}).join('')};
@@ -559,6 +561,7 @@ if(matchMedia('(pointer:fine)').matches&&!still){
 {
 const DG=[
  ["upat-app-screens","UPAT campus navigation app","UI/UX"],
+ ["filoil-ticketing-screens","Filoil IT ticketing system","UI/UX"],
  ["tarotail-banner","Tarotail app banner","Tarotail"],["tarotail-readings","Tarotail reading screen","Tarotail"],["tarotail-coming-soon","Tarotail teaser","Tarotail"],
  ["td-could-it-be-you","Could it be you? teaser","Tutorials Dojo"],["td-scrabble-teaser","Scrabble teaser","Tutorials Dojo"],["td-website-live","Website launch","Tutorials Dojo"],["td-100-members","100 members milestone","Tutorials Dojo"],
  ["pomato-meet","Meet Pomato","Pomato"],["pomato-wanted","Wanted: the procrastinator","Pomato"],["pomato-how-it-works","How Pomato works","Pomato"],
