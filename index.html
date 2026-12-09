@@ -36,7 +36,7 @@ a{color:inherit}button{font:inherit;color:inherit}
 .cc #brush,.cc #ring{display:block}
 #brush{width:38px;height:38px;transition:scale .2s}
 #ring{width:54px;height:54px;margin:-27px 0 0 -27px;border:2px solid var(--lily);border-radius:50%;scale:0;transition:scale .25s;display:grid;place-items:center;font:700 15px Caveat,cursive;color:var(--lily)}
-.hot #ring{scale:1}.hot #brush{scale:1.15}
+#ring{display:none!important}
 .press #brush{scale:.85}
 </style>
 <canvas id="trail" aria-hidden="true"></canvas>
@@ -167,10 +167,10 @@ nav{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:cen
     <span class="badge">about me</span>
     <div class="trio">
       <div class="tile"><span class="tape"></span><svg viewBox="0 0 200 150" aria-hidden="true"><rect x="40" y="104" width="120" height="20" rx="3" fill="#2f5d50"/><rect x="50" y="84" width="104" height="20" rx="3" fill="#9cc4dc"/><rect x="44" y="64" width="112" height="20" rx="3" fill="#e3799a"/><rect x="56" y="44" width="92" height="20" rx="3" fill="#f0c36a"/><path d="M128 44 l10 -26 l10 26" fill="#a99ad6"/></svg><h3>Always studying</h3><p>Azure, Alibaba Cloud and TESDA done. Security next.</p></div>
-      <div class="tile"><span class="tape"></span><svg viewBox="0 0 200 150" aria-hidden="true"><rect x="30" y="24" width="140" height="92" rx="8" fill="#1c2f2c"/><rect x="38" y="32" width="124" height="76" rx="3" fill="#2f5d50"/><path d="M50 52h40M50 64h64M50 76h30M50 88h52" stroke="#a9d6b0" stroke-width="5" stroke-linecap="round"/><circle cx="138" cy="60" r="10" fill="#e3799a"/><rect x="20" y="116" width="160" height="10" rx="5" fill="#9cc4dc"/></svg><h3>Builds things</h3><p>Agents, microservices, websites, a cat feeder.</p></div>
+      <div class="tile"><span class="tape"></span><svg viewBox="0 0 200 150" aria-hidden="true"><rect x="30" y="24" width="140" height="92" rx="8" fill="#1c2f2c"/><rect x="38" y="32" width="124" height="76" rx="3" fill="#2f5d50"/><path d="M50 52h40M50 64h64M50 76h30M50 88h52" stroke="#a9d6b0" stroke-width="5" stroke-linecap="round"/><circle cx="138" cy="60" r="10" fill="#e3799a"/><rect x="20" y="116" width="160" height="10" rx="5" fill="#9cc4dc"/></svg><h3>Builds things</h3><p>Agents, inventory systems, websites, a cat feeder.</p></div>
       <div class="tile"><span class="tape"></span><svg viewBox="0 0 200 150" aria-hidden="true"><path d="M60 130 L100 20 L140 130" stroke="#8a6b4a" stroke-width="5" fill="none"/><rect x="58" y="30" width="84" height="64" fill="#fff" stroke="#e3e1d7" stroke-width="2"/><circle cx="82" cy="60" r="12" fill="#9cc4dc"/><circle cx="102" cy="68" r="14" fill="#a9d6b0"/><circle cx="120" cy="56" r="9" fill="#e3799a"/><path d="M150 40 l24 -24" stroke="#1c2f2c" stroke-width="6" stroke-linecap="round"/><circle cx="148" cy="42" r="5" fill="#a99ad6"/></svg><h3>Paints and draws</h3><p>Traditional art, my off-hours side hustle.</p></div>
     </div>
-    <div class="tabs"><span style="--c:#9cc4dc">Azure · AWS · Alibaba Cloud</span><span style="--c:#e3799a">Endpoint security</span><span style="--c:#8fbf8a">Networking · GNS3</span><span style="--c:#a99ad6">UI/UX · pubmats</span><span style="--c:#f0c36a">QA basics</span><span style="--c:#8fbf8a">Social content</span></div>
+    <div class="tabs"><span style="--c:#9cc4dc">Azure · AWS · Alibaba Cloud</span><span style="--c:#e3799a">Endpoint security</span><span style="--c:#8fbf8a">Networking · GNS3</span><span style="--c:#a99ad6">UI/UX · Figma · Canva</span><span style="--c:#9cc4dc">Hardware · troubleshooting</span><span style="--c:#e3799a">C# · Python · SQL</span><span style="--c:#f0c36a">Video · CapCut</span><span style="--c:#f0c36a">QA basics</span><span style="--c:#8fbf8a">Social content</span></div>
   </div>
 </div></section>
 
@@ -313,7 +313,7 @@ a.cr:hover .go,a.cr:focus-visible .go{opacity:1}
   </div>
   <div class="two">
     <div><h3>Leadership</h3><ul class="lst"><li>Co-lead, AWS Learning Club Heron<span>UMak</span></li><li>Class president<span>BSIT</span></li><li>Backup moderator, TD Community group<span>proposed</span></li></ul></div>
-    <div><h3>Toolbox</h3><ul class="lst"><li>Cloud<span>Azure · AWS · Alibaba Cloud · Cloudflare</span></li><li>Security and networks<span>CIS baselines · SD-WAN · GNS3</span></li><li>Build<span>.NET · web · microservices</span></li><li>Design<span>pubmats · reels · UI/UX</span></li></ul></div>
+    <div><h3>Toolbox</h3><ul class="lst"><li>Cloud<span>Azure · AWS · Alibaba Cloud · Cloudflare</span></li><li>Security and networks<span>CIS baselines · threat management · SD-WAN · GNS3</span></li><li>Hardware and systems<span>PC assembly · cabling and crimping · troubleshooting · Windows · macOS</span></li><li>Code<span>C# / .NET · Python · SQL · HTML · CSS · JavaScript</span></li><li>Dev tools<span>GitHub · VS Code</span></li><li>AI<span>Generative AI basics</span></li><li>Design and video<span>Canva · Figma · CapCut · UI/UX</span></li><li>Content<span>branding · copywriting · social media · reels</span></li><li>Productivity<span>Notion · Microsoft 365 (Word, Excel, PowerPoint)</span></li><li>People<span>leadership · presenting · community management</span></li></ul></div>
   </div>
 </div></section>
 
@@ -481,7 +481,7 @@ if(matchMedia('(pointer:fine)').matches&&!still){
   const cols=["#e3799a","#9cc4dc","#a99ad6","#8fbf8a","#f0c36a","#6fa3bf"];
   let ci=0,n=0,lx=null,ly=null,alive=0,raf=0;
   const fit=()=>{const d=Math.min(devicePixelRatio||1,2);tc.width=innerWidth*d;tc.height=innerHeight*d;tx.setTransform(d,0,0,d,0,0)};fit();addEventListener('resize',fit);
-  const fade=()=>{tx.globalCompositeOperation='destination-out';tx.fillStyle='rgba(0,0,0,.07)';tx.fillRect(0,0,innerWidth,innerHeight);tx.globalCompositeOperation='source-over';raf=performance.now()-alive<2500?requestAnimationFrame(fade):0};
+  const fade=()=>{tx.globalCompositeOperation='destination-out';tx.fillStyle='rgba(0,0,0,.22)';tx.fillRect(0,0,innerWidth,innerHeight);tx.globalCompositeOperation='source-over';raf=performance.now()-alive<700?requestAnimationFrame(fade):0};
   addEventListener('pointermove',e=>{
     const x=e.clientX,y=e.clientY;br.style.transform=`translate(${x}px,${y-38}px)`;rg.style.transform=`translate(${x}px,${y}px)`;
     const cr=document.body.dataset.mode==='creative';
@@ -490,7 +490,6 @@ if(matchMedia('(pointer:fine)').matches&&!still){
         tx.globalAlpha=cr?.5:.22;tx.fillStyle=cols[ci];tx.beginPath();tx.ellipse(px+(Math.random()-.5)*6,py+(Math.random()-.5)*6,(cr?6:3)+Math.random()*5,2+Math.random()*2,Math.atan2(y-ly,x-lx)+(Math.random()-.5),0,7);tx.fill()}}
     tx.globalAlpha=1;lx=x;ly=y;alive=performance.now();if(!raf)raf=requestAnimationFrame(fade);
     const h=e.target.closest('a,button,.drag,.idc,.name span,.art,[role=switch]');document.body.classList.toggle('hot',!!h);
-    rg.textContent=h?(h.matches('.drag,.idc')?'drag':h.closest('.name')?'boop':'click'):'';
   });
   addEventListener('pointerdown',()=>document.body.classList.add('press'));addEventListener('pointerup',()=>document.body.classList.remove('press'));
   document.addEventListener('pointerleave',()=>{lx=null});
