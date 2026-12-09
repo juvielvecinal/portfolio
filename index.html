@@ -246,6 +246,20 @@ a.pc{display:block;color:inherit;text-decoration:none}a.pc:hover{border-color:va
 </div></section>
 
 <style>
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:20px}
+.vc{position:relative;aspect-ratio:9/16;border:0;border-radius:14px;padding:14px;cursor:pointer;text-align:left;color:#fff;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;box-shadow:0 14px 26px -16px rgba(0,0,0,.5);transition:transform .35s}
+.vc:hover{transform:translateY(-5px) rotate(-1deg)}
+.vc .br{font:italic 700 22px Fraunces,serif;opacity:.95}
+.vc .pl{position:absolute;left:50%;top:45%;translate:-50% -50%;width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;transition:scale .3s}
+.vc .pl::after{content:"";border-left:16px solid #1c2f2c;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+.vc:hover .pl{scale:1.12}
+.vc b{font-size:14.5px;line-height:1.25;font-weight:600;text-wrap:balance}
+.vc::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 10%,rgba(255,255,255,.22),transparent 45%),repeating-linear-gradient(45deg,rgba(255,255,255,.04) 0 6px,transparent 6px 12px);pointer-events:none}
+.vlb{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(10,18,16,.9);padding:56px 16px 20px}
+.vlb.on{display:flex}.vbox{height:min(78vh,720px);aspect-ratio:9/16;max-width:100%;background:#000;border-radius:12px;overflow:hidden}
+.vbox iframe{width:100%;height:100%;border:0}
+.vlb a{color:#fff;font-weight:700;font-size:14px}
+.vlb .x{position:absolute;top:14px;right:14px;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:#1c2f2c;font-size:20px;cursor:pointer}
 .dchips{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 20px}
 .dchips button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:14.5px}
 .dchips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -263,10 +277,13 @@ a.pc{display:block;color:inherit;text-decoration:none}a.pc:hover{border-color:va
 @media(max-width:600px){.lb{padding:60px 10px 70px}.lb .pv,.lb .nx{top:auto;bottom:14px}}
 </style>
 <section class="band" id="design"><div class="wrap">
-  <div class="head"><h2>Design work</h2><p>Pubmats, branding and app screens I made for clubs, apps and communities.</p></div>
+  <div class="head"><h2>Design work</h2><p>Pubmats, branding, app screens and video edits I made for clubs, apps and communities.</p></div>
   <div class="dchips" id="dchips" role="group" aria-label="Filter designs"></div>
   <div class="dgal" id="dgal"></div>
+  <div class="head" style="margin-top:48px"><h3 style="font-size:clamp(24px,3vw,32px)">Video edits</h3><p>Reels I edited in CapCut for apps and studios. Tap one to play.</p></div>
+  <div class="vgrid" id="vgrid"></div>
 </div></section>
+<div class="vlb" id="vlb" role="dialog" aria-label="Video"><button class="x" id="vlx" aria-label="Close">×</button><div class="vbox" id="vbox"></div><a id="vlink" target="_blank" rel="noopener">Open on Facebook ↗</a></div>
 <div class="lb" id="lb" role="dialog" aria-label="Design preview"><button class="x" id="lbx" aria-label="Close">×</button><button class="pv" id="lbp" aria-label="Previous">←</button><img id="lbi" alt=""><p id="lbc"></p><button class="nx" id="lbn" aria-label="Next">→</button></div>
 
 <style>
@@ -560,6 +577,31 @@ document.getElementById('lbx').onclick=shutL;document.getElementById('lbp').oncl
 lb.addEventListener('click',e=>{if(e.target===lb)shutL()});
 addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')shutL();if(e.key==='ArrowLeft')open(li-1);if(e.key==='ArrowRight')open(li+1)});
 drawC();drawG();
+}
+/* video edits */
+{
+const V=[
+ ["2022461941745879","Inki","MIBF 2026: saving everyone's favorite book line","#3b2f27"],
+ ["2511083119388359","Inki","Your reading journey starts after MIBF","#3b2f27"],
+ ["1119004597232063","Pomato","When your brain says clean the room first","#d8392b"],
+ ["2232160087349215","Pomato","Finding the right study vibe","#d8392b"],
+ ["1152844787413916","Pomato","Why lo-fi became our study buddy","#d8392b"],
+ ["29250265574622799","Fundr","Meet the trio: Pomato, Moonsill and Inki","#1a0aa8"],
+ ["1425175389045540","Fundr","Fundr 101 Ep. 2: The curse of knowledge","#1a0aa8"],
+ ["2121951552014113","Fundr","Fundr 101 Ep. 3: A Byte of Fundr","#1a0aa8"],
+ ["1527554109162394","Fundr","Fundr 101 Ep. 4: Trick or Tech","#1a0aa8"],
+ ["1055713894227099","Fundr","On today's menu: your ideas","#1a0aa8"],
+ ["2004577463553638","Azya","Crack the top: Azya's website","#7a5236"],
+ ["1142199202031621","Azya","Lunch and coffee in Maginhawa","#7a5236"]
+];
+const vg=document.getElementById('vgrid'),vlb=document.getElementById('vlb'),vbox=document.getElementById('vbox'),vlink=document.getElementById('vlink');
+vg.innerHTML=V.map((v,i)=>`<button class="vc" data-i="${i}" style="background:linear-gradient(160deg,${v[3]},color-mix(in srgb,${v[3]} 55%,#000))"><span class="br">${esc(v[1])}</span><span class="pl" aria-hidden="true"></span><b>${esc(v[2])}</b></button>`).join('');
+vg.addEventListener('click',e=>{const b=e.target.closest('.vc');if(!b)return;const v=V[+b.dataset.i],u=`https://www.facebook.com/reel/${v[0]}`;
+  vbox.innerHTML=`<iframe src="https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(u)}&show_text=false&width=405" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen title="${esc(v[2])}"></iframe>`;
+  vlink.href=u;vlb.classList.add('on');document.getElementById('vlx').focus()});
+const vshut=()=>{vlb.classList.remove('on');vbox.innerHTML=''};
+document.getElementById('vlx').onclick=vshut;vlb.addEventListener('click',e=>{if(e.target===vlb)vshut()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&vlb.classList.contains('on'))vshut()});
 }
 }
 </script>
