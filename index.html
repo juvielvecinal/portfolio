@@ -324,7 +324,7 @@ nav{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:cen
 .view button{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#1c2f2c;font-size:20px;cursor:pointer}
 </style>
 <section class="band" id="studio"><div class="wrap">
-  <div class="head"><h2>From the studio</h2><p class="hand">sample paintings by code, swap in photos of my real artwork</p></div>
+  <div class="head"><h2>From the studio</h2><p class="hand">little impressions, painted in code</p></div>
   <div class="gal" id="gal"></div>
 </div></section>
 <div class="view" id="view" role="dialog" aria-label="Painting"><button id="close" aria-label="Close">×</button><div class="frame"><div class="fig"><canvas id="big"></canvas></div><div class="cap" id="bigcap"></div></div></div>
@@ -456,7 +456,7 @@ document.getElementById('xp').innerHTML=XP.map(x=>`<li><div class="logo-c" style
 /* studio */
 const AR=[["Pond study","lilies",1],["Pink hour","dusk",0],["Garden path","garden",0],["Sea breeze","sea",0],["Poppy field","poppy",0],["Lavender haze","haze",0]];
 const gal=document.getElementById('gal');
-gal.innerHTML=AR.map((a,i)=>`<button class="art" data-a="${i}" aria-label="Open ${esc(a[0])}"><div class="frame"><div class="fig"><canvas></canvas></div><div class="cap"><span>${esc(a[0])}</span><span>sample</span></div></div></button>`).join('');
+gal.innerHTML=AR.map((a,i)=>`<button class="art" data-a="${i}" aria-label="Open ${esc(a[0])}"><div class="frame"><div class="fig"><canvas></canvas></div><div class="cap"><span>${esc(a[0])}</span><span>after Monet</span></div></div></button>`).join('');
 gal.querySelectorAll('.art').forEach(b=>{const a=AR[+b.dataset.a];watch(b.querySelector('canvas'),a[1],500+(+b.dataset.a)*7,a[2])});
 const view=document.getElementById('view'),big=document.getElementById('big');
 gal.addEventListener('click',e=>{const b=e.target.closest('.art');if(!b)return;const a=AR[+b.dataset.a];view.classList.add('on');document.getElementById('bigcap').textContent=a[0];watch(big,a[1],500+(+b.dataset.a)*7,a[2]);document.getElementById('close').focus()});
