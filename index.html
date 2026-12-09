@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juviel Vecinal Portfolio</title>
+<meta name="description" content="Portfolio of Juviel Ellah Mae Vecinal, BSIT student at the University of Makati, focused on cloud, cybersecurity and IT support.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500;1,9..144,700&family=Caveat:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, studious, quietly playful — an IT student who paints.
+   IDEA: a gallery wall on a dotted studio canvas; every project is a framed painting.
+   PICTURE: impressionist "water lilies" painted live in code; the name reacts to your cursor.
+   COLOUR and TYPE: canvas white, pond green ink, lily pink accent, Monet sky/lavender/sun dabs; Fraunces + DM Sans + Caveat notes.
+   LAYOUT: centred hero name over a panoramic painting, journey as a scrolling gallery wall, work as framed paintings, studio, contact. */
+:root{color-scheme:light dark;--bg:light-dark(#f8f7f2,#0f1b1a);--ink:light-dark(#1c2f2c,#ecefe6);--mute:light-dark(#5b6b66,#a3b3ad);--card:light-dark(#fff,#162628);--line:light-dark(#e3e1d7,#2a4240);--dot:light-dark(#d6d3c7,#24393a);--pond:light-dark(#2f5d50,#8cc3a8);--lily:#e3799a;--sky:#9cc4dc;--lav:#a99ad6;--sun:#f0c36a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg) radial-gradient(var(--dot) 1px,transparent 1.4px) 0 0/22px 22px;color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,5vw,48px)}h3{font-size:22px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.hand{font-family:Caveat,cursive;font-size:24px;color:var(--pond)}
+.fig{position:relative}.fig>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+a{color:inherit}button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--lily);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body data-mode="pro">
+<style>
+.cc,.cc *{cursor:none!important}
+#trail{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:98}
+#brush,#ring{position:fixed;left:0;top:0;pointer-events:none;z-index:99;display:none}
+.cc #brush,.cc #ring{display:block}
+#brush{width:38px;height:38px;transition:scale .2s}
+#ring{width:54px;height:54px;margin:-27px 0 0 -27px;border:2px solid var(--lily);border-radius:50%;scale:0;transition:scale .25s;display:grid;place-items:center;font:700 15px Caveat,cursive;color:var(--lily)}
+.hot #ring{scale:1}.hot #brush{scale:1.15}
+.press #brush{scale:.85}
+</style>
+<canvas id="trail" aria-hidden="true"></canvas>
+<svg id="brush" viewBox="0 0 38 38" aria-hidden="true"><g transform="rotate(45 19 19)"><rect x="16.5" y="-2" width="5" height="24" rx="2.5" fill="#8a6b4a"/><rect x="15.5" y="20" width="7" height="6" fill="#b9c2c0"/><path id="tip" d="M15.5 26 h7 q0 8 -3.5 12 q-3.5 -4 -3.5 -12z" fill="#e3799a"/></g></svg>
+<div id="ring" aria-hidden="true"></div>
+
+<style>
+.wash{position:fixed;inset:-10%;z-index:-1;pointer-events:none;opacity:0;transition:opacity .8s}
+.wash i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.45}
+[data-mode=creative] .wash{opacity:1}
+nav{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:10px max(5vw,16px);background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{font-family:Fraunces,serif;font-style:italic;font-weight:700;font-size:22px;text-decoration:none;margin-right:auto}
+.logo b{color:var(--lily)}
+.links{display:flex;flex-wrap:wrap;gap:4px}
+.links a{text-decoration:none;padding:10px 12px;border-radius:999px;font-size:15px}
+.links a:hover{background:var(--card)}
+.mode{display:flex;align-items:center;gap:0;padding:4px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;min-height:44px}
+.mode span{padding:6px 14px;border-radius:999px;font-size:14px;font-weight:500;transition:background .3s,color .3s}
+[data-mode=pro] .mode .p,[data-mode=creative] .mode .c{background:var(--pond);color:var(--bg)}
+[data-mode=creative] .mode .c{background:var(--lily);color:#fff}
+@media(max-width:600px){.links{order:3;width:100%;justify-content:space-between}.links a{padding:8px 6px}}
+</style>
+<div class="wash" aria-hidden="true"><i style="width:40vw;height:40vw;left:-5%;top:5%;background:var(--sky)"></i><i style="width:35vw;height:35vw;right:0;top:30%;background:var(--lily)"></i><i style="width:45vw;height:45vw;left:25%;bottom:-10%;background:#8fbf8a"></i><i style="width:25vw;height:25vw;right:20%;top:-5%;background:var(--lav)"></i></div>
+<nav>
+  <a class="logo" href="#top">juviel<b>.</b></a>
+  <div class="links"><a href="#about">About</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#credentials">Credentials</a><a href="#studio">Studio</a></div>
+  <button class="mode" id="mode" role="switch" aria-checked="false" aria-label="Switch between professional and creative side"><span class="p">Professional</span><span class="c">Creative</span></button>
+</nav>
+
+<style>
+.hero{padding-top:18px}
+.stage{position:relative;max-width:1240px;margin:0 auto;height:clamp(600px,80vh,780px)}
+.center{position:absolute;left:50%;top:50%;translate:-50% -50%;text-align:center;width:min(94%,760px);z-index:4;pointer-events:none}
+.center .name,.center a{pointer-events:auto}
+.name{font-family:Fraunces,serif;font-weight:600;font-size:clamp(68px,16vw,200px);line-height:.95;letter-spacing:-.02em;display:inline-flex;margin:4px 0 10px;user-select:none;touch-action:manipulation}
+.name span{display:inline-block;transition:transform .35s cubic-bezier(.2,.8,.3,1.4),color .4s;will-change:transform}
+[data-mode=creative] .name{font-style:italic}
+[data-mode=creative] .name span{background:linear-gradient(160deg,var(--sky),var(--lav) 35%,var(--lily) 60%,#7fb38a 85%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{font-size:clamp(17px,2.2vw,21px);max-width:34ch;margin:0 auto 16px;color:var(--mute);background:color-mix(in srgb,var(--bg) 80%,transparent);border-radius:12px}
+.tag strong{color:var(--ink);font-weight:500}
+.cta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;text-decoration:none;font-weight:500;border:1.5px solid var(--ink);background:var(--bg)}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.frame{background:var(--card);padding:12px;border:1px solid var(--line);border-radius:6px;box-shadow:0 18px 40px -22px rgba(20,40,35,.45);transition:transform .5s}
+.cap{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mute);padding-top:8px;text-align:left}
+.tape{position:absolute;width:86px;height:24px;background:rgba(240,195,106,.75);top:-11px;left:50%;translate:-50% 0;rotate:-4deg;opacity:0;transition:opacity .4s;z-index:2}
+[data-mode=creative] .tape{opacity:1}
+.drag{position:absolute;z-index:3;touch-action:none;cursor:grab;rotate:calc(var(--r) * .45);transition:rotate .5s,scale .2s,box-shadow .2s;user-select:none}
+[data-mode=creative] .drag{rotate:var(--r)}
+.drag.lift{z-index:9;scale:1.05;cursor:grabbing}
+.drag .fig{position:relative}.drag canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pf{background:#fff;padding:10px;box-shadow:0 16px 30px -14px rgba(0,0,0,.45);border-radius:2px}
+.pf .fig{width:clamp(170px,22vw,290px);aspect-ratio:3/2}
+.pf.wide .fig{width:clamp(160px,20vw,260px);aspect-ratio:4/3}
+.print{background:#f2efe4;padding:12px 12px 10px;box-shadow:0 16px 30px -14px rgba(0,0,0,.45);color:#3a3a33;text-align:center}
+.print .fig{width:clamp(110px,13vw,160px);aspect-ratio:3/4;outline:6px solid #fff}
+.print b{display:block;font:600 11px "DM Sans";letter-spacing:.2em;margin-top:12px}
+.print i{font:italic 11px Fraunces,serif}
+.pola{background:#fff;color:#1c2f2c;padding:9px 9px 34px;box-shadow:0 14px 26px -12px rgba(0,0,0,.45)}
+.pola .ph{width:clamp(110px,13vw,160px);aspect-ratio:1;display:grid;place-items:center;font:italic 700 56px Fraunces,serif;color:#fff;background:linear-gradient(150deg,var(--sky),var(--lav),var(--lily))}
+.pola small{position:absolute;bottom:6px;left:0;right:0;text-align:center;font:600 19px Caveat,cursive}
+.note{width:clamp(130px,13vw,160px);padding:16px 14px 20px;font:600 21px/1.1 Caveat,cursive;color:#1c2f2c;box-shadow:0 12px 20px -12px rgba(0,0,0,.4);background:#f7dc7a}
+.note.pk{background:#f6b8c9}.note.bl{background:#c7dcf0}
+.note u{text-decoration:none;font-size:15px;display:block;opacity:.7;margin-bottom:4px;font-family:"DM Sans";font-weight:500}
+.hint{position:absolute;z-index:2;font:700 22px Caveat,cursive;color:var(--lily);display:flex;align-items:center;gap:4px}
+@media(max-width:700px){.stage{height:720px}.center{top:46%}.sm-hide{display:none}.pf .fig{width:150px}.pf.wide .fig{width:140px}.pola .ph{width:100px}}
+</style>
+<header class="band hero" id="top">
+<div class="stage" id="stage">
+  <div class="drag pf" style="left:1%;top:5%;--r:-6deg"><span class="tape"></span><div class="fig"><canvas data-pal="lilies" data-pads="1" data-rand="1"></canvas></div></div>
+  <div class="drag print sm-hide" style="left:80%;top:2%;--r:5deg"><div class="fig"><canvas data-pal="sea" data-seed="44"></canvas></div><b>VECINAL</b><i>Impressions of a student, 2026</i></div>
+  <div class="drag pf wide" style="left:72%;top:63%;--r:-4deg"><span class="tape" style="background:rgba(227,121,154,.6)"></span><div class="fig"><canvas data-pal="garden" data-seed="12"></canvas></div></div>
+  <div class="drag pola" style="left:5%;top:62%;--r:7deg"><span class="tape" style="background:rgba(156,196,220,.8)"></span><div class="ph">J</div><small>me, probably studying</small></div>
+  <div class="drag note sm-hide" style="left:28%;top:3%;--r:-5deg"><u>currently studying</u>SC-900 + a lot of coffee</div>
+  <div class="drag note pk sm-hide" style="left:54%;top:80%;--r:4deg"><u>fun fact</u>I paint on weekends</div>
+  <div class="drag note bl sm-hide" style="left:61%;top:4%;--r:3deg"><u>co-lead</u>AWS Learning Club, Heron</div>
+  <div class="hint sm-hide" style="left:25%;top:80%">drag anything around! <svg width="40" height="24" viewBox="0 0 40 24" aria-hidden="true"><path d="M2 20 Q20 2 36 10 M30 4 l6 6 -8 3" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg></div>
+  <div class="center">
+    <div class="hand">hi, my name is</div>
+    <h1 class="name" id="name" aria-label="Juviel"></h1>
+    <p class="tag"><strong>BSIT student at University of Makati</strong>, building toward cloud and security, always studying, and painting on the side.</p>
+    <div class="cta"><a class="btn solid" href="#work">See my work</a><a class="btn" href="#contact">Say hello</a></div>
+  </div>
+</div>
+</header>
+
+<style>
+.aboutg{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(30px,5vw,70px);align-items:start}
+.lan{display:flex;flex-direction:column;align-items:center;transform-origin:50% 0}
+.idc{touch-action:none;user-select:none;cursor:grab}.lan.held .idc{cursor:grabbing}
+.strap{width:30px;height:110px;background:var(--pond);color:var(--bg);font:600 10px "DM Sans";letter-spacing:.2em;writing-mode:vertical-rl;display:grid;place-items:center;overflow:hidden;white-space:nowrap}
+.clip{width:46px;height:26px;border:5px solid #a8b0ae;border-top:0;border-radius:0 0 12px 12px;margin-top:-4px}
+.idc{width:100%;max-width:300px;background:#fff;color:#1c2f2c;border-radius:14px;padding:16px 18px 18px;box-shadow:0 22px 40px -20px rgba(0,0,0,.5);position:relative;overflow:hidden}
+.idc::before{content:"";position:absolute;inset:0 0 auto 0;height:70px;background:linear-gradient(120deg,var(--sky),var(--lav) 50%,var(--lily))}
+.idc .hole{position:relative;width:50px;height:8px;border-radius:9px;background:#f8f7f2;margin:0 auto 12px}
+.idc .ph{position:relative;width:120px;aspect-ratio:4/5;margin:0 auto;background:linear-gradient(160deg,#a9d6b0,var(--sky));border:5px solid #fff;border-radius:6px;display:grid;place-items:center;font:italic 700 48px Fraunces,serif;color:#fff;box-shadow:0 6px 14px -6px rgba(0,0,0,.3)}
+.idc h3{font-size:22px;text-align:center;margin-top:12px}
+.idc .sub{text-align:center;font-size:13.5px;color:#5b6b66;margin:4px 0 12px}
+.idc .row{display:flex;justify-content:space-between;font-size:12.5px;border-top:1px dashed #d9d6cc;padding:7px 0}
+.bars{height:30px;margin-top:8px;background:repeating-linear-gradient(90deg,#1c2f2c 0 2px,transparent 2px 4px,#1c2f2c 4px 5px,transparent 5px 9px)}
+.book{position:relative;background:#fffdf7 repeating-linear-gradient(transparent 0 31px,#dfe7ee 31px 32px);color:#1c2f2c;border-radius:6px;padding:28px clamp(18px,3vw,40px) 30px clamp(36px,5vw,64px);box-shadow:0 22px 40px -24px rgba(0,0,0,.45)}
+.book::before{content:"";position:absolute;top:0;bottom:0;left:clamp(24px,3.5vw,44px);width:2px;background:#f0a3b5}
+.badge{display:inline-block;background:var(--pond);color:#fff;font:italic 600 clamp(28px,4vw,40px) Fraunces,serif;padding:4px 18px 8px;border-radius:4px;rotate:-2deg;box-shadow:4px 4px 0 var(--lily)}
+[data-theme=dark] .book,:root:not([data-theme=light]) .book{color:#1c2f2c}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 20px}.head p{margin:0;max-width:44ch;color:var(--mute)}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
+.tile{position:relative;background:#fff;border-radius:6px;padding:12px 12px 14px;box-shadow:0 10px 20px -12px rgba(0,0,0,.35);transition:transform .5s}
+.tile svg{width:100%;height:110px;display:block;background:#f4f1e8;border-radius:3px;margin-bottom:10px}
+.tile h3{font-size:18px}.tile p{margin:4px 0 0;font-size:14px;color:#5b6b66}
+.tile:nth-child(1){transform:rotate(-2deg)}.tile:nth-child(2){transform:rotate(1.5deg) translateY(8px)}.tile:nth-child(3){transform:rotate(-1deg)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.tabs span{padding:6px 12px 6px 10px;font-size:13.5px;border-left:6px solid var(--c);background:color-mix(in srgb,var(--c) 22%,#fff);border-radius:0 6px 6px 0}
+@media(max-width:820px){.aboutg{grid-template-columns:minmax(0,1fr)}.lan{max-width:300px;margin:0 auto}}
+@media(max-width:600px){.trio{grid-template-columns:minmax(0,1fr)}.tile{transform:none!important}}
+</style>
+<section class="band" id="about"><div class="wrap aboutg">
+  <div class="lan" aria-label="ID card">
+    <div class="strap">AWS LEARNING CLUB · UMAK · AWS LEARNING CLUB</div><div class="clip"></div>
+    <div class="idc"><div class="hole"></div><div class="ph">J</div>
+      <h3>Juviel Vecinal</h3><div class="sub">BSIT · IV-BINS · University of Makati</div>
+      <div class="row"><span>From</span><b>Balayan, Batangas</b></div>
+      <div class="row"><span>Based in</span><b>Makati</b></div>
+      <div class="row"><span>Access</span><b>cloud · security · design</b></div>
+      <div class="bars"></div></div>
+  </div>
+  <div class="book">
+    <span class="badge">about me</span>
+    <div class="trio">
+      <div class="tile"><span class="tape"></span><svg viewBox="0 0 200 150" aria-hidden="true"><rect x="40" y="104" width="120" height="20" rx="3" fill="#2f5d50"/><rect x="50" y="84" width="104" height="20" rx="3" fill="#9cc4dc"/><rect x="44" y="64" width="112" height="20" rx="3" fill="#e3799a"/><rect x="56" y="44" width="92" height="20" rx="3" fill="#f0c36a"/><path d="M128 44 l10 -26 l10 26" fill="#a99ad6"/></svg><h3>Always studying</h3><p>Azure, Alibaba Cloud and TESDA done. Security next.</p></div>
+      <div class="tile"><span class="tape"></span><svg viewBox="0 0 200 150" aria-hidden="true"><rect x="30" y="24" width="140" height="92" rx="8" fill="#1c2f2c"/><rect x="38" y="32" width="124" height="76" rx="3" fill="#2f5d50"/><path d="M50 52h40M50 64h64M50 76h30M50 88h52" stroke="#a9d6b0" stroke-width="5" stroke-linecap="round"/><circle cx="138" cy="60" r="10" fill="#e3799a"/><rect x="20" y="116" width="160" height="10" rx="5" fill="#9cc4dc"/></svg><h3>Builds things</h3><p>Agents, microservices, websites, a cat feeder.</p></div>
+      <div class="tile"><span class="tape"></span><svg viewBox="0 0 200 150" aria-hidden="true"><path d="M60 130 L100 20 L140 130" stroke="#8a6b4a" stroke-width="5" fill="none"/><rect x="58" y="30" width="84" height="64" fill="#fff" stroke="#e3e1d7" stroke-width="2"/><circle cx="82" cy="60" r="12" fill="#9cc4dc"/><circle cx="102" cy="68" r="14" fill="#a9d6b0"/><circle cx="120" cy="56" r="9" fill="#e3799a"/><path d="M150 40 l24 -24" stroke="#1c2f2c" stroke-width="6" stroke-linecap="round"/><circle cx="148" cy="42" r="5" fill="#a99ad6"/></svg><h3>Paints and draws</h3><p>Traditional art, my off-hours side hustle.</p></div>
+    </div>
+    <div class="tabs"><span style="--c:#9cc4dc">Azure · AWS · Alibaba Cloud</span><span style="--c:#e3799a">Endpoint security</span><span style="--c:#8fbf8a">Networking · GNS3</span><span style="--c:#a99ad6">UI/UX · pubmats</span><span style="--c:#f0c36a">QA basics</span><span style="--c:#8fbf8a">Social content</span></div>
+  </div>
+</div></section>
+
+<style>
+.wall{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:34px 4px 30px;margin-top:10px;scrollbar-width:thin}
+.ms{flex:0 0 clamp(220px,26vw,270px);scroll-snap-align:start;position:relative;transition:transform .5s}
+.ms .fig{height:170px;border-radius:2px;overflow:hidden}
+.ms .yr{font:600 13px "DM Sans";color:var(--lily);margin:10px 0 2px}
+.ms h3{font-size:19px}.ms p{margin:6px 0 0;font-size:14.5px;color:var(--mute)}
+.ms .frame{height:100%}
+.pin{position:absolute;top:-14px;left:50%;translate:-50% 0;width:14px;height:14px;border-radius:50%;background:var(--lily);box-shadow:0 2px 3px rgba(0,0,0,.3)}
+[data-mode=creative] .ms:nth-child(odd){transform:rotate(-1.6deg)}[data-mode=creative] .ms:nth-child(even){transform:rotate(1.4deg) translateY(12px)}
+.todo{outline:2px dashed var(--lily);outline-offset:4px}
+.arrows{display:flex;gap:8px}
+.arrows button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:18px}
+</style>
+<section class="band" id="journey"><div class="wrap">
+  <div class="head"><h2>The journey so far</h2><div class="arrows"><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button></div></div>
+  <div class="wall" id="wall" tabindex="0" aria-label="Timeline, scroll sideways"></div>
+  
+</div></section>
+
+<style>
+.feat{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2.5vw,28px);position:relative;transition:transform .5s}
+[data-mode=creative] .feat{transform:rotate(-.6deg)}
+.feat .fig{aspect-ratio:16/10;border-radius:8px;overflow:hidden}
+.feat .fig canvas{position:absolute;inset:0;width:100%;height:100%}
+.fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.feat .fig img{object-position:50% 30%}
+.kick{font-size:13px;font-weight:700;color:var(--lily);margin-bottom:6px}
+.feat h3{font-size:clamp(30px,4vw,42px)}
+.feat .lead{margin:10px 0 16px;color:var(--mute);font-size:17px}
+.dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;margin:0;font-size:14.5px}
+.dl dt{color:var(--mute)}.dl dd{margin:0;font-weight:500}
+.filt{display:flex;flex-wrap:wrap;gap:8px;margin:44px 0 20px}
+.filt button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:14.5px}
+.filt button span{color:var(--mute);margin-left:6px}
+.filt button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filt button[aria-pressed=true] span{color:inherit;opacity:.7}
+.pg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 10px 16px;transition:transform .5s,opacity .3s}
+.pc .fig{aspect-ratio:16/10;border-radius:6px;overflow:hidden}
+.pc .fig canvas{position:absolute;inset:0;width:100%;height:100%}
+.pc .cat{font-size:12.5px;font-weight:700;color:var(--pond);margin:12px 6px 2px}
+.pc h3{font-size:20px;margin:0 6px}.pc p{margin:6px 6px 0;font-size:14.5px;color:var(--mute)}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:10px 6px 0}
+.meta span{font-size:12.5px;padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--pond) 12%,transparent);color:var(--pond)}
+[data-mode=creative] .pc:nth-child(3n+1){transform:rotate(-1.2deg)}[data-mode=creative] .pc:nth-child(3n+2){transform:rotate(1deg) translateY(8px)}[data-mode=creative] .pc:nth-child(3n){transform:rotate(-.5deg)}
+@media(max-width:900px){.pg{grid-template-columns:repeat(2,minmax(0,1fr))}.feat{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.pg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="work"><div class="wrap">
+  <div class="head"><h2>Selected work</h2><p>Real photos where I have them, paintings for the rest.</p></div>
+  <article class="feat"><span class="tape"></span>
+    <div class="fig"><img src="filnode.jpg" alt="Team VEMADE posing with a laptop showing the VEMADE logo"></div>
+    <div>
+      <div class="kick">Featured · Capstone</div>
+      <h3>FIL-NODE</h3>
+      <p class="lead">Secure endpoint telemetry for Filoil Logistics: a Windows agent on company laptops that reports health and location to the FIL-TRACK dashboard.</p>
+      <dl class="dl">
+        <dt>My role</dt><dd>Agent-to-server transmission</dd>
+        <dt>Partner</dt><dd>Filoil Logistics Corporation</dd>
+        <dt>Team</dt><dd>VEMADE, BSIT IV-BINS</dd>
+        <dt>Stack</dt><dd>.NET 10 · Windows Service · CIS baselines</dd>
+        <dt>Status</dt><dd>Defended Nov 2026, pilot on Filoil laptops planned</dd>
+      </dl>
+    </div>
+  </article>
+  <div class="filt" id="filt" role="group" aria-label="Filter projects"></div>
+  <div class="pg" id="pg"></div>
+</div></section>
+
+<style>
+.xp{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--line)}
+.xp li{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:6px 18px;align-items:start;padding:22px 0;border-bottom:1px solid var(--line)}
+.logo-c{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;font:italic 700 24px Fraunces,serif;color:#fff}
+.xp h3{font-size:21px}.xp .co{color:var(--pond);font-weight:500;margin-top:2px}
+.xp p{margin:8px 0 0;color:var(--mute);max-width:62ch}
+.when{font-size:14px;color:var(--mute);white-space:nowrap;padding-top:4px}
+.when.add{color:var(--lily)}
+@media(max-width:600px){.xp li{grid-template-columns:44px minmax(0,1fr)}.logo-c{width:44px;height:44px;font-size:19px;border-radius:11px}.when{grid-column:2;padding:0}}
+</style>
+<section class="band" id="experience"><div class="wrap">
+  <div class="head"><h2>Experience</h2></div>
+  <ol class="xp" id="xp"></ol>
+</div></section>
+
+<style>
+.cg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
+.cr{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;position:relative;transition:transform .5s}
+.cr .seal{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 13px "DM Sans";margin-bottom:14px;box-shadow:inset 0 0 0 4px rgba(255,255,255,.35)}
+.cr h3{font-size:17px;line-height:1.2}.cr p{margin:6px 0 0;font-size:13.5px;color:var(--mute)}
+.cr.next{border-style:dashed}
+[data-mode=creative] .cr:nth-child(odd){transform:rotate(-1.5deg)}[data-mode=creative] .cr:nth-child(even){transform:rotate(1.2deg)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px;margin-top:40px}
+.two h3{font-size:20px;margin-bottom:12px}
+.lst{list-style:none;margin:0;padding:0}
+.lst li{padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}
+.lst li span{color:var(--mute);font-size:14px;text-align:right}
+@media(max-width:900px){.cg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.cg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="credentials"><div class="wrap">
+  <div class="head"><h2>Credentials</h2><p>Certifications, leadership and the tools I reach for.</p></div>
+  <div class="cg">
+    <div class="cr"><div class="seal" style="background:#3e8fd0">MS</div><h3>Azure Fundamentals (AZ-900)</h3><p>Microsoft · 10/2026</p></div>
+    <div class="cr"><div class="seal" style="background:#e8873a">AC</div><h3>Alibaba Cloud Certified Associate, Business User</h3><p>Alibaba Cloud</p></div>
+    <div class="cr"><div class="seal" style="background:#2f5d50">NC</div><h3>NC II Computer Systems Servicing</h3><p>TESDA</p></div>
+    <div class="cr"><div class="seal" style="background:#d9873a">AW</div><h3>Introduction to Generative AI</h3><p>AWS Educate · 05/2026</p></div>
+    <div class="cr"><div class="seal" style="background:#1ba0d7">CI</div><h3>Cyber Threat Management</h3><p>Cisco Networking Academy · 04/2026</p></div>
+    <div class="cr"><div class="seal" style="background:#1ba0d7">CI</div><h3>Networking Basics</h3><p>Cisco Networking Academy · 03/2026</p></div>
+    <div class="cr"><div class="seal" style="background:#1ba0d7">CI</div><h3>Introduction to Cybersecurity</h3><p>Cisco Networking Academy · 02/2026</p></div>
+    <div class="cr"><div class="seal" style="background:#1ba0d7">CI</div><h3>Computer Hardware Basics</h3><p>Cisco Networking Academy · 01/2025</p></div>
+    <div class="cr"><div class="seal" style="background:#5b7fa8">PY</div><h3>Fundamentals of Python Programming</h3><p>Data Analytics Philippines</p></div>
+    <div class="cr"><div class="seal" style="background:#6b6fa8">IS</div><h3>ISC2 Candidate</h3><p>ISC2 · valid until 03/2027</p></div>
+    <div class="cr next"><div class="seal" style="background:var(--lav)">SC</div><h3>Security, Compliance &amp; Identity (SC-900)</h3><p>Microsoft · up next</p></div>
+  </div>
+  <div class="two">
+    <div><h3>Leadership</h3><ul class="lst"><li>Co-lead, AWS Learning Club Heron<span>UMak</span></li><li>Class president<span>BSIT</span></li><li>Backup moderator, TD Community group<span>proposed</span></li></ul></div>
+    <div><h3>Toolbox</h3><ul class="lst"><li>Cloud<span>Azure · AWS · Alibaba Cloud · Cloudflare</span></li><li>Security and networks<span>CIS baselines · SD-WAN · GNS3</span></li><li>Build<span>.NET · web · microservices</span></li><li>Design<span>pubmats · reels · UI/UX</span></li></ul></div>
+  </div>
+</div></section>
+
+<style>
+.faq{margin-top:24px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;padding:18px 0;font-weight:500;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::after{content:"+";font-size:22px;color:var(--lily)}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin:0 0 18px;color:var(--mute);max-width:70ch}
+</style>
+<section class="band" id="faq"><div class="wrap" style="max-width:860px">
+  <h2>Quick answers</h2>
+  <div class="faq">
+    <details><summary>Who is Juviel?</summary><p>Juviel Ellah Mae D. Vecinal is a 4th-year BSIT student at the University of Makati, from Balayan, Batangas, focused on cloud and security, who also paints and draws.</p></details>
+    <details><summary>What roles is she looking for?</summary><p>OJT and internships for the second semester of AY 2026–2027, and Cloud Support Associate roles after graduation.</p></details>
+    <details><summary>What is her strongest project?</summary><p>FIL-NODE, a secure endpoint telemetry agent built with her capstone team for Filoil Logistics, where she handles agent-to-server transmission.</p></details>
+    <details><summary>Does she do design too?</summary><p>Yes. She makes pubmats, promo reels and social content for Tutorials Dojo and Fundr Studio, and paints as a hobby and side hustle.</p></details>
+  </div>
+</div></section>
+
+<style>
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:22px;margin-top:28px}
+.art{transition:transform .5s;cursor:zoom-in;border:0;background:none;padding:0;text-align:left}
+.art .fig{aspect-ratio:4/5}
+.art:nth-child(3n+2) .fig{aspect-ratio:1}
+[data-mode=creative] .art:nth-child(odd){transform:rotate(-2deg)}[data-mode=creative] .art:nth-child(even){transform:rotate(2deg)}
+.art:hover{transform:translateY(-6px) rotate(0)!important}
+.view{position:fixed;inset:0;z-index:50;display:none;place-items:center;background:rgba(10,20,18,.8);padding:20px}
+.view.on{display:grid}.view .frame{width:min(90vw,620px)}.view .fig{aspect-ratio:4/3}
+.view button{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#1c2f2c;font-size:20px;cursor:pointer}
+</style>
+<section class="band" id="studio"><div class="wrap">
+  <div class="head"><h2>From the studio</h2><p class="hand">sample paintings by code, swap in photos of my real artwork</p></div>
+  <div class="gal" id="gal"></div>
+</div></section>
+<div class="view" id="view" role="dialog" aria-label="Painting"><button id="close" aria-label="Close">×</button><div class="frame"><div class="fig"><canvas id="big"></canvas></div><div class="cap" id="bigcap"></div></div></div>
+
+<style>
+.contact{text-align:center;padding-bottom:80px}
+.contact h2{font-size:clamp(40px,7vw,72px);margin:8px 0 18px}
+.contact h2 em{color:var(--lily)}
+.contact p{color:var(--mute);margin:0 auto 22px;max-width:46ch}
+footer{text-align:center;font-size:13px;color:var(--mute);padding:0 16px 30px}
+</style>
+<section class="band contact" id="contact">
+  <div class="hand">open to OJT, internships and cloud support roles</div>
+  <h2>Let's make something <em>good</em></h2>
+  <p>Based in Makati, from Balayan, Batangas. Happy to talk cloud, security, design, or which brush to buy.</p>
+  <div class="cta"><a class="btn solid" href="mailto:juvielvecinal@gmail.com">Email me</a><a class="btn" href="https://www.linkedin.com/in/juviel-vecinal" target="_blank" rel="noopener">LinkedIn</a></div>
+</section>
+<footer>Juviel Ellah Mae D. Vecinal · paintings generated in the browser, inspired by Claude Monet</footer>
+
+<script>
+{
+const PAL={
+  lilies:[["#bcd7e6","#6f9a8f"],["#2f5d50","#5f8f6a","#8fbf8a","#a99ad6","#9cc4dc","#e3799a","#f6d7a0","#3e6f7f"]],
+  dusk:[["#f3c9a8","#8f86c4"],["#e3799a","#f0c36a","#a99ad6","#f6b8c9","#6f6aa8","#fff1d6"]],
+  garden:[["#d9e8c8","#5f8f6a"],["#8fbf8a","#e3799a","#f0c36a","#2f5d50","#c7dcf0","#f6b8c9"]],
+  sea:[["#c7dcf0","#3e6f7f"],["#9cc4dc","#2f5d50","#fff","#a99ad6","#6fa3bf","#e9f1f5"]],
+  poppy:[["#f6e7b0","#9cc48a"],["#d9483b","#e3799a","#8fbf8a","#f0c36a","#5f8f6a","#fff6dc"]],
+  haze:[["#efe2d0","#b9a9d6"],["#a99ad6","#f6b8c9","#c7dcf0","#f0c36a","#8f86c4","#fff"]]
+};
+const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+function paint(cv,pal,seed,pads){
+  const W=cv.clientWidth,H=cv.clientHeight;if(!W||!H)return;
+  const d=Math.min(devicePixelRatio||1,2);cv.width=W*d;cv.height=H*d;
+  const x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);
+  const [g,c]=PAL[pal]||PAL.lilies,r=rng(seed);
+  const gr=x.createLinearGradient(0,0,0,H);gr.addColorStop(0,g[0]);gr.addColorStop(1,g[1]);x.fillStyle=gr;x.fillRect(0,0,W,H);
+  const n=Math.round(W*H/90);
+  for(let i=0;i<n;i++){
+    const px=r()*W,py=r()*H,col=c[Math.floor(r()*c.length)];
+    x.save();x.translate(px,py);x.rotate((r()-.5)*.9+(py/H<.4?0:Math.PI/2*(r()<.3?1:0)));
+    x.globalAlpha=.25+r()*.55;x.fillStyle=col;
+    x.beginPath();x.ellipse(0,0,4+r()*12,1.5+r()*3,0,0,7);x.fill();x.restore();
+  }
+  if(pads){
+    for(let k=0;k<Math.max(6,W/60);k++){
+      const cx=r()*W,cy=H*.45+r()*H*.5,rx=14+r()*30;
+      x.globalAlpha=.85;x.fillStyle=["#3f7356","#5f8f6a","#7fb38a"][k%3];
+      x.beginPath();x.ellipse(cx,cy,rx,rx*.38,0,.3,6.1);x.lineTo(cx,cy);x.fill();
+      if(r()<.6){x.fillStyle=r()<.5?"#f6b8c9":"#e3799a";x.beginPath();x.arc(cx+rx*.2,cy-3,3+r()*4,0,7);x.fill()}
+    }
+    x.globalAlpha=.35;x.strokeStyle="#2f5d50";x.lineWidth=1.4;
+    for(let k=0;k<60;k++){const sx=r()*W*.35;x.beginPath();x.moveTo(sx,0);x.quadraticCurveTo(sx+10,H*.2,sx+r()*20-10,H*(.25+r()*.25));x.stroke()}
+  }
+  x.globalAlpha=1;
+}
+const jobs=new Map();
+const ro=new ResizeObserver(es=>es.forEach(e=>{const cv=e.target,j=jobs.get(cv);if(j)paint(cv,j.p,j.s,j.pads)}));
+function watch(cv,p,s,pads){jobs.set(cv,{p,s,pads});ro.observe(cv)}
+const heroSeed=Math.floor(Math.random()*1e6);
+document.querySelectorAll('canvas[data-pal]').forEach(cv=>watch(cv,cv.dataset.pal,cv.dataset.rand?heroSeed:+cv.dataset.seed,cv.dataset.pads));
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+
+/* name letters */
+const nm=document.getElementById('name');
+nm.innerHTML=[..."Juviel"].map(l=>`<span aria-hidden="true">${l}</span>`).join('');
+const L=[...nm.children],tints=["var(--lily)","var(--pond)","#6fa3bf","var(--lav)","#d39a2c"];
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+document.getElementById('top').addEventListener('pointermove',e=>{
+  if(still)return;
+  L.forEach(s=>{const b=s.getBoundingClientRect(),cx=b.left+b.width/2,cy=b.top+b.height/2,dx=cx-e.clientX,dy=cy-e.clientY,dist=Math.hypot(dx,dy),f=Math.max(0,1-dist/260);
+    s.style.transform=`translate(${dx/dist*f*28||0}px,${dy/dist*f*28||0}px) rotate(${dx/dist*f*14||0}deg)`});
+});
+document.getElementById('top').addEventListener('pointerleave',()=>L.forEach(s=>s.style.transform=''));
+L.forEach((s,i)=>s.addEventListener('click',()=>{
+  if(document.body.dataset.mode==='pro'){s.dataset.t=((+s.dataset.t||0)+1)%(tints.length+1);s.style.color=+s.dataset.t?tints[s.dataset.t-1]:''}
+  s.animate([{transform:'translateY(0)'},{transform:'translateY(-30px) rotate(-8deg)'},{transform:'translateY(0)'}],{duration:500,easing:'cubic-bezier(.3,1.6,.5,1)'});
+}));
+
+/* journey */
+const MS=[
+ {y:"Senior high",t:"STEM at STI College Balayan",d:"Finished senior high school in the STEM strand with a GWA of 97, then took the leap to BSIT.",p:"garden"},
+ {y:"College",t:"Balayan to Makati",d:"Left a big family in Batangas to take up BSIT at University of Makati. Dean's Lister every semester (GWA 1.21) and a CHED scholar.",p:"sea"},
+ {y:"College",t:"Class president",d:"Leading the block, one group chat at a time.",p:"dusk"},
+ {y:"Certified",t:"TESDA NC II",d:"Computer Systems Servicing, the hands-on foundation.",p:"haze"},
+ {y:"Community",t:"AWS Learning Club",d:"Co-lead of the Heron chapter at UMak.",p:"poppy"},
+ {y:"Internship",t:"Filoil Logistics",d:"IT department intern, and where the capstone idea came from.",p:"lilies"},
+ {y:"Freelance",t:"Fundr Studio",d:"Marketing and content for apps like Inki, plus basic QA.",p:"dusk"},
+ {y:"Certified",t:"Azure and Alibaba Cloud",d:"AZ-900 and Alibaba Cloud Certified Associate.",p:"sea"},
+ {y:"2026",t:"FIL-NODE capstone",d:"Secure endpoint telemetry for Filoil, defended in November.",p:"garden"},
+ {y:"Next",t:"SC-900 and cloud support",d:"Security fundamentals next, then a cloud support role.",p:"haze"}
+];
+const wall=document.getElementById('wall');
+wall.innerHTML=MS.map((m,i)=>`<article class="ms"><span class="pin"></span><div class="frame${m.todo?' todo':''}"><div class="fig"><canvas data-i="${i}"></canvas></div><div class="yr">${esc(m.y)}</div><h3>${esc(m.t)}</h3><p>${esc(m.d)}</p></div></article>`).join('');
+wall.querySelectorAll('canvas').forEach(cv=>{const i=+cv.dataset.i;watch(cv,MS[i].p,101+i*37,MS[i].p==='lilies')});
+const step=dir=>wall.scrollBy({left:dir*wall.querySelector('.ms').offsetWidth*1.1,behavior:still?'auto':'smooth'});
+document.getElementById('prev').onclick=()=>step(-1);document.getElementById('next').onclick=()=>step(1);
+wall.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+
+/* work */
+const PR=[
+ {t:"FIL-NODE",c:"Security",d:"Endpoint agent that sends secure telemetry to FIL-TRACK. I built the agent-to-server transmission.",tags:[".NET","Telemetry","Capstone"],p:"lilies",img:"filnode.jpg"},
+ {t:"Network recommendation",c:"Infra",d:"SD-WAN with ADVPN for Filoil's branches, simulated in a GNS3 lab I helped build.",tags:["SD-WAN","GNS3","Networking"],p:"sea"},
+ {t:"FilTrack microservices",c:"Web",d:"Account creation and asset reports split into services. I presented the architecture and the login and security demo.",tags:["Microservices","WST","Team"],p:"haze"},
+ {t:"SanJoy Accommodation",c:"Web",d:"Interactive, lightweight site for staycation units in Angeles City and Clark, for a real client.",tags:["Client","Cloudflare","Team"],p:"dusk"},
+ {t:"PawFeed 2.0",c:"Product",d:"Coin-operated food and water dispenser for community cats. Pick food, water or both, then pay.",tags:["Hardware","Startup","Team"],p:"poppy",img:"pawfeed.jpg"},
+ {t:"TD Community branding",c:"Design",d:"Branding, pubmats and promo reels for the Tutorials Dojo community and the Dojo Exam app.",tags:["Branding","Reels","Pubmats"],p:"garden"},
+ {t:"Fundr social content",c:"Design",d:"Social media content for Fundr Studio's apps, including Inki.",tags:["Content","Social","Marketing"],p:"dusk"}
+];
+const CATS=["All","Security","Infra","Web","Product","Design"];
+let cur="All";
+const filt=document.getElementById('filt'),pg=document.getElementById('pg');
+const renderF=()=>{filt.innerHTML=CATS.map(c=>{const n=c==="All"?PR.length:PR.filter(p=>p.c===c).length;return `<button type="button" aria-pressed="${c===cur}" data-c="${c}">${c}<span>${n}</span></button>`}).join('')};
+const renderP=()=>{const list=PR.map((p,i)=>({...p,i})).filter(p=>cur==="All"||p.c===cur);
+  pg.innerHTML=list.map(p=>`<article class="pc"><div class="fig">${p.img?`<img src="${p.img}" alt="${esc(p.t)}" loading="lazy">`:`<canvas data-k="${p.i}"></canvas>`}</div><div class="cat">${esc(p.c)}</div><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><div class="meta">${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div></article>`).join('');
+  pg.querySelectorAll('canvas').forEach(cv=>{const i=+cv.dataset.k;watch(cv,PR[i].p,700+i*29,PR[i].p==='lilies')})};
+filt.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.c;renderF();renderP()});
+renderF();renderP();
+
+/* experience */
+const XP=[
+ {co:"Tutorials Dojo",r:"IT and Marketing Intern",w:"Nov 2026 – present",d:"Design branding and visuals for the community (logo, Facebook group, promo reels), study cloud topics and exam reviewers to turn into content, and plan the content calendar with the team.",c:"#3e6fd0",l:"T"},
+ {co:"Fundr Studio",r:"Freelance Marketing, Content and QA",w:"Sep 2026 – present",d:"Run social media for 4–5 mobile apps under a startup app studio and helped bring Inki to #1 on the App Store. Also do quality assurance checks on the studio's apps.",c:"var(--lily)",l:"F"},
+ {co:"Filoil Logistics Corporation",r:"Volunteer IT Intern",w:"Oct 2025 – Jan 2026",d:"Troubleshooted hardware and software issues for employees, handled IT requests through the ticketing system, and helped with internal IT projects and documentation.",c:"#d9483b",l:"F"},
+ {co:"AWS Learning Club Heron, UMak",r:"Co-lead",w:"",d:"Helping run a student cloud community at the University of Makati.",c:"#e8873a",l:"A"}
+];
+document.getElementById('xp').innerHTML=XP.map(x=>`<li><div class="logo-c" style="background:${x.c}">${esc(x.l)}</div><div><h3>${esc(x.r)}</h3><div class="co">${esc(x.co)}</div><p>${esc(x.d)}</p></div><div class="when${x.add?' add':''}">${esc(x.w)}</div></li>`).join('');
+
+/* studio */
+const AR=[["Pond study","lilies",1],["Pink hour","dusk",0],["Garden path","garden",0],["Sea breeze","sea",0],["Poppy field","poppy",0],["Lavender haze","haze",0]];
+const gal=document.getElementById('gal');
+gal.innerHTML=AR.map((a,i)=>`<button class="art" data-a="${i}" aria-label="Open ${esc(a[0])}"><div class="frame"><div class="fig"><canvas></canvas></div><div class="cap"><span>${esc(a[0])}</span><span>sample</span></div></div></button>`).join('');
+gal.querySelectorAll('.art').forEach(b=>{const a=AR[+b.dataset.a];watch(b.querySelector('canvas'),a[1],500+(+b.dataset.a)*7,a[2])});
+const view=document.getElementById('view'),big=document.getElementById('big');
+gal.addEventListener('click',e=>{const b=e.target.closest('.art');if(!b)return;const a=AR[+b.dataset.a];view.classList.add('on');document.getElementById('bigcap').textContent=a[0];watch(big,a[1],500+(+b.dataset.a)*7,a[2]);document.getElementById('close').focus()});
+const shut=()=>view.classList.remove('on');
+document.getElementById('close').onclick=shut;view.addEventListener('click',e=>{if(e.target===view)shut()});
+addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
+
+/* mode toggle */
+const mb=document.getElementById('mode');
+const setMode=m=>{document.body.dataset.mode=m;mb.setAttribute('aria-checked',m==='creative');if(m==='creative')L.forEach(s=>s.style.color='');try{localStorage.setItem('jv-mode',m)}catch(e){}};
+mb.onclick=()=>setMode(document.body.dataset.mode==='pro'?'creative':'pro');
+try{const m=localStorage.getItem('jv-mode');if(m)setMode(m)}catch(e){}
+/* drag collage */
+const stage=document.getElementById('stage');
+stage.querySelectorAll('.drag').forEach(el=>{
+  let ox,oy,id=null;
+  el.addEventListener('pointerdown',e=>{id=e.pointerId;el.setPointerCapture(id);const r=el.getBoundingClientRect();ox=e.clientX-r.left;oy=e.clientY-r.top;el.classList.add('lift');stage.querySelectorAll('.drag').forEach(d=>d.style.zIndex=d===el?9:3)});
+  el.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;const s=stage.getBoundingClientRect();el.style.left=(e.clientX-s.left-ox)+'px';el.style.top=(e.clientY-s.top-oy)+'px'});
+  const up=()=>{id=null;el.classList.remove('lift');el.style.zIndex=5};
+  el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+});
+
+/* paintbrush cursor + trail */
+if(matchMedia('(pointer:fine)').matches&&!still){
+  document.body.classList.add('cc');
+  const tc=document.getElementById('trail'),tx=tc.getContext('2d'),br=document.getElementById('brush'),rg=document.getElementById('ring'),tip=document.getElementById('tip');
+  const cols=["#e3799a","#9cc4dc","#a99ad6","#8fbf8a","#f0c36a","#6fa3bf"];
+  let ci=0,n=0,lx=null,ly=null,alive=0,raf=0;
+  const fit=()=>{const d=Math.min(devicePixelRatio||1,2);tc.width=innerWidth*d;tc.height=innerHeight*d;tx.setTransform(d,0,0,d,0,0)};fit();addEventListener('resize',fit);
+  const fade=()=>{tx.globalCompositeOperation='destination-out';tx.fillStyle='rgba(0,0,0,.07)';tx.fillRect(0,0,innerWidth,innerHeight);tx.globalCompositeOperation='source-over';raf=performance.now()-alive<2500?requestAnimationFrame(fade):0};
+  addEventListener('pointermove',e=>{
+    const x=e.clientX,y=e.clientY;br.style.transform=`translate(${x}px,${y-38}px)`;rg.style.transform=`translate(${x}px,${y}px)`;
+    const cr=document.body.dataset.mode==='creative';
+    if(lx!==null){const dist=Math.hypot(x-lx,y-ly),st=Math.ceil(dist/5);
+      for(let i=0;i<st;i++){const px=lx+(x-lx)*i/st,py=ly+(y-ly)*i/st;n++;if(n%60===0){ci=(ci+1)%cols.length;tip.setAttribute('fill',cols[ci])}
+        tx.globalAlpha=cr?.5:.22;tx.fillStyle=cols[ci];tx.beginPath();tx.ellipse(px+(Math.random()-.5)*6,py+(Math.random()-.5)*6,(cr?6:3)+Math.random()*5,2+Math.random()*2,Math.atan2(y-ly,x-lx)+(Math.random()-.5),0,7);tx.fill()}}
+    tx.globalAlpha=1;lx=x;ly=y;alive=performance.now();if(!raf)raf=requestAnimationFrame(fade);
+    const h=e.target.closest('a,button,.drag,.idc,.name span,.art,[role=switch]');document.body.classList.toggle('hot',!!h);
+    rg.textContent=h?(h.matches('.drag,.idc')?'drag':h.closest('.name')?'boop':'click'):'';
+  });
+  addEventListener('pointerdown',()=>document.body.classList.add('press'));addEventListener('pointerup',()=>document.body.classList.remove('press'));
+  document.addEventListener('pointerleave',()=>{lx=null});
+}
+/* swinging ID card */
+{
+  const lan=document.querySelector('.lan'),strap=lan.querySelector('.strap'),card=lan.querySelector('.idc');
+  const REST=110;let ang=0,vel=0,len=REST,lv=0,held=null,off=0,run=0;
+  const draw=()=>{lan.style.rotate=ang+'rad';strap.style.height=len+'px'};
+  const tick=()=>{if(held===null){vel+=(-0.045*ang)-0.06*vel;ang+=vel;lv+=(REST-len)*0.12-0.25*lv;len+=lv;draw()}
+    run=(Math.abs(ang)>.001||Math.abs(vel)>.001||Math.abs(len-REST)>.3||held!==null)?requestAnimationFrame(tick):0};
+  const go=()=>{if(!run)run=requestAnimationFrame(tick)};
+  const piv=()=>{const r=strap.getBoundingClientRect(),l=lan.getBoundingClientRect();return{x:l.left+l.width/2,y:l.top-(r.top-l.top)+(r.top-l.top)}};
+  let P;
+  card.addEventListener('pointerdown',e=>{held=e.pointerId;card.setPointerCapture(held);lan.classList.add('held');
+    const r=lan.getBoundingClientRect();lan.style.rotate='0rad';const r0=lan.getBoundingClientRect();lan.style.rotate=ang+'rad';
+    P={x:r0.left+r0.width/2,y:r0.top};off=Math.max(60,Math.hypot(e.clientX-P.x,e.clientY-P.y)-len);go()});
+  card.addEventListener('pointermove',e=>{if(e.pointerId!==held)return;const dx=e.clientX-P.x,dy=e.clientY-P.y;
+    const pa=ang;ang=Math.max(-1.3,Math.min(1.3,-Math.atan2(dx,Math.max(dy,1))));vel=ang-pa;
+    len=Math.max(60,Math.min(240,Math.hypot(dx,dy)-off));lv=0;draw()});
+  const up=e=>{if(e.pointerId!==held)return;held=null;lan.classList.remove('held');go()};
+  card.addEventListener('pointerup',up);card.addEventListener('pointercancel',up);
+  card.addEventListener('pointerenter',()=>{if(held===null&&!still){vel+=.035;go()}});
+}
+}
+</script>
+</body>
+</html>
